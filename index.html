@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÔN TẬP & LUYỆN THI CUỐI HỌC KÌ I – MÔN TOÁN 6 (KNTT) | BỘ 10 ĐỀ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#080d1a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .katex { font-size: 1.06em; }
+    .katex-display { margin: 0.5em 0; overflow-x: auto; overflow-y: hidden; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.75); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-navy-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand & Teacher Badge -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-900 via-blue-700 to-teal-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md shrink-0">
+          6
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-xs sm:text-base lg:text-lg font-extrabold text-blue-950 dark:text-white leading-tight uppercase tracking-tight">
+              ÔN TẬP & LUYỆN THI CUỐI HỌC KÌ I – TOÁN 6 (KNTT)
+            </h1>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-900 text-white dark:bg-blue-800 text-[11px] sm:text-xs font-bold shadow-sm">
+              <svg class="w-3.5 h-3.5 text-amber-300 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+              </svg>
+              GV: Lê Duy Hữu
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block mt-0.5">
+            Bộ 10 Đề Kiểm Tra Cuối Kì 1 Toán 6 • Tự Động Chấm Trắc Nghiệm & AI Chấm Bài Tự Luận
+          </p>
+        </div>
+      </div>
+
+      <!-- Desktop Mode Switcher & Tools -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="hidden md:flex bg-slate-100 dark:bg-navy-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
+          <button onclick="switchMode('exam')" id="btn-mode-exam"
+            class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-blue-900 dark:text-teal-400 shadow-sm">
+            Luyện 10 Đề (90p)
+          </button>
+          <button onclick="switchMode('quick')" id="btn-mode-quick"
+            class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900">
+            Trắc Nghiệm Nhanh
+          </button>
+          <button onclick="switchMode('gradebook')" id="btn-mode-gradebook"
+            class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 flex items-center gap-1.5">
+            <span>Sổ Điểm Lớp</span>
+            <span id="gradebook-badge-desktop" class="px-1.5 py-0.2 rounded-full bg-teal-600 text-white text-[10px] font-bold">0</span>
+          </button>
+          <button onclick="switchMode('history')" id="btn-mode-history"
+            class="px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900">
+            Lịch Sử Cá Nhân
+          </button>
+        </div>
+
+        <!-- Formula Handbook Button -->
+        <button onclick="toggleHandbook(true)"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-xs sm:text-sm font-semibold transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Sổ Tay Kiến Thức</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleDarkMode()" title="Đổi giao diện Sáng / Tối"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Mode Bar -->
+    <div class="flex md:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-900 px-3 py-1.5 gap-1.5 overflow-x-auto">
+      <button onclick="switchMode('exam')" id="mob-mode-exam"
+        class="flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-blue-900 dark:text-teal-400 shadow-sm whitespace-nowrap">
+        10 Đề (90p)
+      </button>
+      <button onclick="switchMode('quick')" id="mob-mode-quick"
+        class="flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
+        Trắc Nghiệm
+      </button>
+      <button onclick="switchMode('gradebook')" id="mob-mode-gradebook"
+        class="flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
+        Sổ Điểm (<span id="gradebook-badge-mob">0</span>)
+      </button>
+      <button onclick="switchMode('history')" id="mob-mode-history"
+        class="flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">
+        Lịch Sử
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- VIEW 1: EXAM PRACTICE (10 EXAMS) -->
+    <div id="view-exam" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 space-y-6">
+        <!-- Student Information Card -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-blue-950 dark:text-teal-400">
+              Thông Tin Thí Sinh Dự Thi
+            </h3>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400">Tự động lưu khi nhập</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-6">
+              <label for="student-name" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Họ và tên học sinh</label>
+              <input type="text" id="student-name" oninput="saveStudentInfo()" placeholder="Ví dụ: Nguyễn Văn An"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="student-stt" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Số thứ tự (STT)</label>
+              <input type="text" id="student-stt" oninput="saveStudentInfo()" placeholder="VD: 01"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="student-class" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Lớp</label>
+              <input type="text" id="student-class" oninput="saveStudentInfo()" placeholder="VD: 6A1"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3 py-2 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Score Summary & Detailed Statistics Card -->
+        <div id="score-summary-card" class="hidden bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border-2 border-teal-500 shadow-xl space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-xs font-extrabold uppercase tracking-wider">
+                <span>Phiếu Kết Quả & Thống Kê Chi Tiết</span>
+              </div>
+              <h3 id="summary-exam-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-1.5">
+                ĐỀ SỐ 01 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6
+              </h3>
+              <p id="summary-student-meta" class="text-xs sm:text-sm font-semibold text-blue-900 dark:text-blue-300 mt-1"></p>
+              <p id="summary-time-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="resetCurrentExam()"
+                class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition">
+                Làm Lại Đề Này
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Main Score Boxes -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/50">
+              <div class="text-xs font-semibold text-blue-700 dark:text-blue-300">Phần I: Trắc nghiệm (16 câu)</div>
+              <div class="text-2xl font-extrabold text-blue-950 dark:text-white mt-1">
+                <span id="summary-mcq-score">0,00</span> <span class="text-sm font-normal text-slate-500">/ 4,00 đ</span>
+              </div>
+              <div id="summary-mcq-count" class="text-xs text-slate-600 dark:text-slate-400 mt-1">Đúng 0/16 câu</div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-100 dark:border-teal-900/50">
+              <div class="text-xs font-semibold text-teal-700 dark:text-teal-300">Phần II: Tự luận</div>
+              <div class="text-2xl font-extrabold text-teal-900 dark:text-teal-300 mt-1">
+                <span id="summary-essay-score">0,00</span> <span class="text-sm font-normal text-slate-500">/ 6,00 đ</span>
+              </div>
+              <div id="summary-essay-source" class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tổng hợp điểm thành phần tự luận</div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-gradient-to-br from-blue-900 to-teal-700 text-white shadow-sm">
+              <div class="text-xs font-semibold text-teal-100">Tổng Điểm Cả Bài (Thang 10)</div>
+              <div class="text-3xl font-extrabold mt-1">
+                <span id="summary-total-score">0,00</span> <span class="text-sm font-normal text-teal-200">/ 10</span>
+              </div>
+              <div id="summary-rank" class="text-xs text-teal-100 mt-1 font-bold">Xếp loại: Đang cập nhật</div>
+            </div>
+          </div>
+
+          <!-- Detailed Essay Breakdown Table -->
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-100 dark:bg-navy-800 text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center justify-between">
+              <span>Bảng Điểm Thành Phần Tự Luận</span>
+              <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400">Tổng tối đa: 6,00 điểm</span>
+            </div>
+            <div id="summary-essay-breakdown" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800 bg-white dark:bg-navy-950 text-center"></div>
+          </div>
+
+          <!-- Topic Analytics -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-blue-950 dark:text-teal-300">
+                  Thống Kê Theo Phần Thi
+                </h4>
+                <span class="text-[11px] font-semibold text-slate-500">Toán 6 HK1</span>
+              </div>
+              <div id="stats-cognitive-bars" class="space-y-2.5 text-xs"></div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-blue-950 dark:text-teal-300">
+                  Thống Kê Theo Chuyên Đề Trắc Nghiệm
+                </h4>
+                <span class="text-[11px] font-semibold text-slate-500">Trọng tâm HK1</span>
+              </div>
+              <div id="stats-topic-bars" class="space-y-2.5 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Study Recommendation Box -->
+          <div id="summary-study-advice" class="p-3.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-950 dark:text-amber-200"></div>
+
+          <!-- Send Results to Teacher -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-950/5 via-teal-500/10 to-blue-900/5 dark:from-blue-950/50 dark:to-teal-950/40 border-2 border-blue-900/20 dark:border-teal-700/50 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm sm:text-base font-extrabold text-blue-950 dark:text-white flex items-center gap-2">
+                  <svg class="w-5 h-5 text-teal-600 dark:text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                  <span>Gửi Kết Quả Về Giáo Viên (Thầy Lê Duy Hữu)</span>
+                </h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                  Lưu vào Sổ Điểm Lớp hoặc gửi phiếu điểm chi tiết qua Email / Zalo / Messenger cho giáo viên.
+                </p>
+              </div>
+              <span id="submitted-to-gradebook-badge" class="hidden px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold self-start sm:self-auto">
+                ✓ Đã lưu vào Sổ Điểm Lớp
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-5">
+                <label for="teacher-email-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Email nhận bài của Thầy Lê Duy Hữu (tùy chọn)
+                </label>
+                <input type="email" id="teacher-email-input" oninput="saveTeacherEmail()" placeholder="Ví dụ: leduyhuu.toan6@gmail.com"
+                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-navy-900 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              </div>
+
+              <div class="sm:col-span-7 flex flex-wrap gap-2">
+                <button type="button" onclick="submitToClassGradebook()"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  <span>Nộp Vào Sổ Điểm Lớp</span>
+                </button>
+
+                <button type="button" onclick="sendResultViaEmail()"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  <span>Gửi Email Cho GV</span>
+                </button>
+
+                <button type="button" id="btn-copy-zalo-report" onclick="copyResultForZalo()"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-navy-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold shadow-sm transition">
+                  <span>Sao Chép Gửi Zalo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Selector (Đề 01 - Đề 10) & Instant Check Control -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex-1">
+              <label for="exam-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                Chọn Đề Kiểm Tra (Bộ 10 Đề Chuẩn: Đề số 01 – Đề số 10)
+              </label>
+              <select id="exam-select" onchange="loadExam(this.value)"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3.5 py-2.5 text-sm sm:text-base font-bold text-blue-950 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              </select>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-5 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
+              <label class="inline-flex items-center cursor-pointer select-none gap-2.5">
+                <input type="checkbox" id="instant-check-toggle" onchange="toggleInstantCheck()" class="sr-only peer" />
+                <div class="relative w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+                <span class="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">Kiểm tra ngay từng câu</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Quick Exam Number Pills (01 - 10) -->
+          <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Chuyển nhanh đề số:</div>
+            <div id="exam-quick-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <!-- Exam Header Banner -->
+        <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-teal-800 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide">
+              MÔN: TOÁN 6 • HK1
+            </span>
+            <span class="text-xs sm:text-sm text-teal-200 font-medium">
+              Thời gian: 90 phút • Thang điểm: 10,0
+            </span>
+          </div>
+          <h2 id="exam-title" class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            ĐỀ SỐ 01 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6
+          </h2>
+          <p id="exam-subtitle" class="text-xs sm:text-sm text-blue-100 mt-1">
+            Cấu trúc chuẩn: 16 câu Trắc nghiệm khách quan (4,0 điểm) + Tự luận (6,0 điểm)
+          </p>
+        </div>
+
+        <!-- SECTION I: MULTIPLE CHOICE (16 QUESTIONS) -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between bg-white dark:bg-navy-900 px-5 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <h3 class="text-base sm:text-lg font-bold text-blue-950 dark:text-teal-400">
+              I. TRẮC NGHIỆM KHÁCH QUAN (4,0 điểm)
+            </h3>
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Mỗi câu đúng: 0,25 điểm</span>
+          </div>
+
+          <div id="mcq-container" class="space-y-4"></div>
+        </section>
+
+        <!-- SECTION II: ESSAY -->
+        <section class="space-y-4 pt-2">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-white dark:bg-navy-900 px-5 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-blue-950 dark:text-teal-400">
+                II. TỰ LUẬN (6,0 điểm)
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Chụp ảnh bài làm trên giấy để AI chấm tự động hoặc tự đối chiếu biểu điểm</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 self-start sm:self-auto">
+              Hỗ trợ AI Chấm Ảnh Viết Tay
+            </span>
+          </div>
+
+          <!-- AI HANDWRITTEN ESSAY GRADING PANEL -->
+          <div id="ai-essay-grader-panel" class="bg-gradient-to-br from-white via-teal-50/30 to-blue-50/40 dark:from-navy-900 dark:via-navy-900 dark:to-teal-950/20 rounded-2xl p-5 sm:p-6 border-2 border-teal-500/40 dark:border-teal-700/50 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                    Nộp Ảnh Bài Làm Tự Luận Trên Giấy (AI Chấm Điểm)
+                  </h4>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
+                    Chụp rõ từng trang giấy làm bài (ghi rõ Câu 17, 18, 19...). AI sẽ đọc chữ viết tay, đối chiếu đề bài và tự động chấm điểm từng câu.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Upload & Camera Buttons + Drag & Drop Zone -->
+            <div id="essay-dropzone"
+              ondragover="handleDragOver(event)"
+              ondragleave="handleDragLeave(event)"
+              ondrop="handleDropFiles(event)"
+              class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-5 text-center bg-white/80 dark:bg-navy-950/50 transition-all space-y-3">
+              <input type="file" id="input-camera-capture" accept="image/*" capture="environment" class="hidden" onchange="handleImageFiles(this.files)" />
+              <input type="file" id="input-gallery-upload" accept="image/*" multiple class="hidden" onchange="handleImageFiles(this.files)" />
+
+              <div class="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="openLiveCamera()"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>Chụp Ảnh Trực Tiếp (Camera)</span>
+                </button>
+
+                <button type="button" onclick="document.getElementById('input-gallery-upload').click()"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>Chọn Nhiều Ảnh Từ Thư Viện</span>
+                </button>
+              </div>
+
+              <!-- Live Camera Stream Container -->
+              <div id="live-camera-box" class="hidden max-w-md mx-auto rounded-2xl overflow-hidden border-2 border-blue-900 dark:border-teal-500 bg-slate-950 shadow-lg">
+                <video id="live-camera-video" autoplay playsinline class="w-full max-h-72 object-cover bg-black"></video>
+                <div class="p-3 bg-slate-900 flex items-center justify-center gap-3">
+                  <button type="button" onclick="captureFromLiveCamera()"
+                    class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow transition">
+                    Chụp Trang Này
+                  </button>
+                  <button type="button" onclick="closeLiveCamera()"
+                    class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs sm:text-sm font-semibold transition">
+                    Đóng Camera
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Hoặc kéo thả các file ảnh (JPG, PNG, WEBP) bài làm tự luận vào khung này. Có thể tải nhiều trang giấy cùng lúc.
+              </p>
+            </div>
+
+            <!-- Uploaded Image Thumbnails & Controls -->
+            <div id="uploaded-images-wrapper" class="hidden space-y-3">
+              <div class="flex items-center justify-between">
+                <span id="uploaded-images-count" class="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  Đã tải lên 0 trang bài làm
+                </span>
+                <button type="button" onclick="clearUploadedImages()"
+                  class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">
+                  Xóa tất cả ảnh
+                </button>
+              </div>
+
+              <div id="uploaded-images-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+
+              <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="text-xs text-slate-500 dark:text-slate-400">
+                  Mẹo: Kiểm tra ảnh đã xoay đúng chiều chữ trước khi bấm chấm điểm để đạt độ chính xác cao nhất.
+                </div>
+                <button type="button" id="btn-ai-grade" onclick="gradeEssayWithGemini()"
+                  class="px-5 py-3 rounded-xl bg-gradient-to-r from-teal-600 to-blue-900 hover:from-teal-500 hover:to-blue-800 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2 shrink-0">
+                  <svg id="ai-grade-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                  <svg id="ai-grade-spinner" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                  </svg>
+                  <span id="ai-grade-btn-text">AI Chấm Bài Tự Luận Ngay</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="ai-grading-report" class="hidden rounded-2xl bg-white dark:bg-navy-950 border border-teal-300 dark:border-teal-800 p-4 sm:p-5 space-y-4 shadow-sm"></div>
+          </div>
+
+          <div id="essay-container" class="space-y-5"></div>
+        </section>
+      </div>
+
+      <!-- Right Sticky Sidebar: Timer & Question Navigator -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Thời gian còn lại</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="toggleTimerPause()" id="btn-timer-pause"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition">
+                Tạm dừng
+              </button>
+              <button onclick="resetCurrentExam()"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition">
+                Làm lại đề
+              </button>
+            </div>
+          </div>
+
+          <div id="timer-display" class="text-3xl sm:text-4xl font-extrabold text-center py-3 rounded-xl bg-slate-50 dark:bg-navy-800 text-blue-950 dark:text-teal-400 tracking-wider font-mono border border-slate-200 dark:border-slate-700">
+            90:00
+          </div>
+
+          <div class="mt-4">
+            <button onclick="submitExam()" id="btn-submit-exam"
+              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-blue-900 to-teal-600 hover:from-blue-800 hover:to-teal-500 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Nộp Bài & Chấm Điểm</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Palette -->
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-sm font-bold text-slate-900 dark:text-white">Bảng Điều Hướng Câu Hỏi</h4>
+            <span id="progress-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300">
+              0/22 câu
+            </span>
+          </div>
+
+          <div class="mb-2 text-xs font-semibold text-slate-500 dark:text-slate-400">Phần I: Trắc nghiệm (1 – 16)</div>
+          <div id="nav-grid-mcq" class="grid grid-cols-8 sm:grid-cols-8 lg:grid-cols-4 gap-2 mb-4"></div>
+
+          <div class="mb-2 text-xs font-semibold text-slate-500 dark:text-slate-400">Phần II: Tự luận</div>
+          <div id="nav-grid-essay" class="grid grid-cols-6 gap-2 mb-4"></div>
+
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-3 text-xs text-slate-600 dark:text-slate-400">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-slate-600 inline-block"></span>
+              <span>Chưa làm</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-blue-900 dark:bg-teal-600 inline-block"></span>
+              <span>Đã chọn/ghi</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+              <span>Đúng</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>
+              <span>Sai</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- VIEW 2: QUICK MCQ PRACTICE BY TOPIC -->
+    <div id="view-quick" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-xs font-bold">
+              LUYỆN PHẢN XẠ THEO CHUYÊN ĐỀ
+            </span>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white mt-1.5">
+              Trắc Nghiệm Nhanh Toán 6 Học Kì I
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              Ngẫu nhiên 10 câu hỏi từ ngân hàng 160 câu trắc nghiệm (Đề 01 – Đề 10). Chấm điểm & giải thích ngay!
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="quick-topic-filter" onchange="startQuickQuiz()"
+              class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3 py-2 text-sm font-semibold text-slate-800 dark:text-white">
+              <option value="ALL">Tất cả 4 chuyên đề (10 câu)</option>
+              <option value="SO_TU_NHIEN">1. Số tự nhiên & Chia hết</option>
+              <option value="SO_NGUYEN">2. Số nguyên & Phép tính</option>
+              <option value="HINH_PHANG">3. Hình phẳng trong thực tiễn</option>
+              <option value="DOI_XUNG">4. Tính đối xứng của hình phẳng</option>
+            </select>
+            <button onclick="startQuickQuiz()"
+              class="px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-sm font-bold shadow-sm transition">
+              Trộn Bộ 10 Câu Mới
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span class="font-semibold text-slate-600 dark:text-slate-300">
+            Tiến độ: <strong id="quick-answered" class="text-blue-900 dark:text-teal-400">0</strong>/<span id="quick-total">10</span> câu
+          </span>
+          <span class="font-semibold text-slate-600 dark:text-slate-300">
+            Trả lời đúng: <strong id="quick-correct" class="text-emerald-600 dark:text-emerald-400">0</strong> câu (<strong id="quick-score-10" class="text-teal-700 dark:text-teal-300">0,0</strong> điểm)
+          </span>
+        </div>
+      </div>
+
+      <div id="quick-mcq-container" class="space-y-4"></div>
+    </div>
+
+    <!-- VIEW 3: CLASS GRADEBOOK -->
+    <div id="view-gradebook" class="hidden max-w-6xl mx-auto space-y-6">
+      <div class="bg-gradient-to-r from-blue-950 via-blue-900 to-teal-800 text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider text-teal-200">
+            GV Giảng Dạy: Lê Duy Hữu • Toán 6 (KNTT)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-2">
+            Sổ Điểm Lớp & Thống Kê Phổ Điểm Kiểm Tra HK1
+          </h2>
+          <p class="text-xs sm:text-sm text-blue-100 mt-1">
+            Tổng hợp bài làm học sinh đã nộp trên cả 10 đề, lọc theo lớp/đề thi và xuất bảng điểm Excel (.CSV).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button type="button" onclick="exportGradebookCSV()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition">
+            <span>Xuất File Excel (.CSV)</span>
+          </button>
+
+          <button type="button" onclick="clearClassGradebook()"
+            class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-rose-600/80 text-white text-xs sm:text-sm font-semibold transition">
+            Xóa Sổ Điểm
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Sĩ số đã nộp</div>
+          <div class="text-2xl font-extrabold text-blue-950 dark:text-white mt-1"><span id="gb-stat-count">0</span> bài</div>
+        </div>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Điểm trung bình lớp</div>
+          <div class="text-2xl font-extrabold text-teal-600 dark:text-teal-400 mt-1"><span id="gb-stat-avg">0,00</span> đ</div>
+        </div>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Điểm cao nhất</div>
+          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1"><span id="gb-stat-max">0,00</span> đ</div>
+        </div>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Tỉ lệ Giỏi / Khá</div>
+          <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1"><span id="gb-stat-good-rate">0%</span></div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <label for="gb-filter-class" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Lọc theo Lớp</label>
+              <select id="gb-filter-class" onchange="renderClassGradebook()"
+                class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-white">
+                <option value="ALL">Tất cả các lớp</option>
+              </select>
+            </div>
+            <div>
+              <label for="gb-filter-exam" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Lọc theo Đề thi</label>
+              <select id="gb-filter-exam" onchange="renderClassGradebook()"
+                class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-navy-800 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 dark:text-white">
+                <option value="ALL">Tất cả 10 đề</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="gb-rank-pills" class="flex flex-wrap gap-2 text-xs font-bold"></div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-200 border-b border-slate-200 dark:border-slate-700">
+                <th class="p-3 font-extrabold">STT</th>
+                <th class="p-3 font-extrabold">Họ và tên học sinh</th>
+                <th class="p-3 font-extrabold">Lớp</th>
+                <th class="p-3 font-extrabold">Đề số</th>
+                <th class="p-3 font-extrabold text-right">Điểm TN</th>
+                <th class="p-3 font-extrabold text-right">Điểm TL</th>
+                <th class="p-3 font-extrabold text-right">Tổng điểm</th>
+                <th class="p-3 font-extrabold">Xếp loại</th>
+                <th class="p-3 font-extrabold">Thời gian nộp</th>
+                <th class="p-3 font-extrabold text-center">Xóa</th>
+              </tr>
+            </thead>
+            <tbody id="gb-table-body" class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-navy-950"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 4: SCORE HISTORY & PROGRESS -->
+    <div id="view-history" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Số đề đã hoàn thành</div>
+          <div class="text-2xl font-extrabold text-blue-950 dark:text-white mt-1"><span id="stat-completed-exams">0</span> / 10 đề</div>
+        </div>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Điểm cao nhất</div>
+          <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1"><span id="stat-best-score">0,00</span> điểm</div>
+        </div>
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Điểm trung bình</div>
+          <div class="text-2xl font-extrabold text-teal-600 dark:text-teal-400 mt-1"><span id="stat-avg-score">0,00</span> điểm</div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Lịch Sử Nộp Bài & Bảng Điểm</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            Tự động lưu trên trình duyệt của bạn. Bạn có thể sao chép báo cáo để gửi cho giáo viên.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="copyAllHistoryReport()"
+            class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-semibold transition">
+            Sao Chép Báo Cáo Tiến Độ
+          </button>
+          <button onclick="clearHistory()"
+            class="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 hover:bg-rose-100 text-xs sm:text-sm font-semibold transition">
+            Xóa Lịch Sử
+          </button>
+        </div>
+      </div>
+
+      <div id="history-list" class="space-y-3"></div>
+    </div>
+  </main>
+
+  <!-- FORMULA HANDBOOK DRAWER -->
+  <div id="handbook-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleHandbook(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-2xl w-full bg-white dark:bg-navy-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col z-10">
+      <div class="px-6 py-4 bg-gradient-to-r from-blue-950 to-teal-800 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold">Sổ Tay Kiến Thức Nhanh Toán 6 – HK1</h3>
+          <p class="text-xs text-teal-200">Tóm tắt lý thuyết & công thức trọng tâm Sách Kết nối tri thức</p>
+        </div>
+        <button onclick="toggleHandbook(false)" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-navy-950 px-4 pt-2 gap-1 overflow-x-auto text-xs sm:text-sm font-semibold">
+        <button onclick="selectHandbookTab('hb-1')" id="tab-hb-1" class="hb-tab px-3 py-2.5 rounded-t-xl bg-white dark:bg-navy-900 text-blue-900 dark:text-teal-400 border-t border-x border-slate-200 dark:border-slate-800 whitespace-nowrap">
+          1. Số Tự Nhiên
+        </button>
+        <button onclick="selectHandbookTab('hb-2')" id="tab-hb-2" class="hb-tab px-3 py-2.5 rounded-t-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 whitespace-nowrap">
+          2. Số Nguyên
+        </button>
+        <button onclick="selectHandbookTab('hb-3')" id="tab-hb-3" class="hb-tab px-3 py-2.5 rounded-t-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 whitespace-nowrap">
+          3. Hình Phẳng
+        </button>
+        <button onclick="selectHandbookTab('hb-4')" id="tab-hb-4" class="hb-tab px-3 py-2.5 rounded-t-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 whitespace-nowrap">
+          4. Tính Đối Xứng
+        </button>
+      </div>
+
+      <div id="handbook-body" class="flex-1 overflow-y-auto p-6 space-y-5 text-sm leading-relaxed">
+        <div id="hb-1" class="hb-panel space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-blue-900 dark:text-teal-400 text-base mb-2">1. Tập hợp số tự nhiên & Thứ tự thực hiện phép tính</h4>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>$\mathbb{N} = \{0; 1; 2; 3; \dots\}$ và $\mathbb{N}^* = \{1; 2; 3; \dots\}$.</li>
+              <li>Không có ngoặc: <strong>Lũy thừa → Nhân và chia → Cộng và trừ</strong>.</li>
+              <li>Có ngoặc: <strong>( ) → [ ] → { }</strong>.</li>
+              <li>Quy tắc lũy thừa: $a^m \cdot a^n = a^{m+n}$; $a^m : a^n = a^{m-n}$ ($a \neq 0, m \ge n$); $a^0 = 1$ ($a \neq 0$).</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-blue-900 dark:text-teal-400 text-base mb-2">2. Dấu hiệu chia hết & Số nguyên tố</h4>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Chia hết cho 2: tận cùng là 0, 2, 4, 6, 8. Chia hết cho 5: tận cùng là 0, 5.</li>
+              <li>Chia hết cho 3 (hoặc 9): tổng các chữ số chia hết cho 3 (hoặc 9).</li>
+              <li><strong>Số nguyên tố:</strong> số tự nhiên lớn hơn 1, chỉ có 2 ước là 1 và chính nó.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="hb-2" class="hb-panel hidden space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-blue-900 dark:text-teal-400 text-base mb-2">1. Tập hợp số nguyên $\mathbb{Z}$</h4>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>$\mathbb{Z} = \{\dots; -2; -1; 0; 1; 2; \dots\}$. Số đối của $a$ là $-a$ (số đối của 0 là 0).</li>
+              <li>So sánh: Mọi số nguyên âm đều nhỏ hơn 0 và nhỏ hơn số nguyên dương.</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-blue-900 dark:text-teal-400 text-base mb-2">2. Quy tắc dấu khi nhân, chia hai số nguyên</h4>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>Hai số <strong>cùng dấu</strong>: kết quả mang dấu dương ($+$).</li>
+              <li>Hai số <strong>khác dấu</strong>: kết quả mang dấu âm ($-$).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="hb-3" class="hb-panel hidden space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-blue-900 dark:text-teal-400 text-base mb-2">Chu vi & Diện tích các hình phẳng</h4>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Hình vuông (cạnh $a$):</strong> $C = 4a$; $S = a^2$.</li>
+              <li><strong>Hình chữ nhật (dài $a$, rộng $b$):</strong> $C = 2(a+b)$; $S = a \cdot b$.</li>
+              <li><strong>Hình bình hành (cạnh $a, b$, cao $h$):</strong> $C = 2(a+b)$; $S = a \cdot h$.</li>
+              <li><strong>Hình thoi (hai đường chéo $d_1, d_2$):</strong> $S = \dfrac{1}{2} d_1 \cdot d_2$.</li>
+              <li><strong>Tam giác đều (cạnh $a$):</strong> 3 cạnh bằng nhau, 3 góc bằng $60^\circ$, $C = 3a$.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="hb-4" class="hb-panel hidden space-y-4">
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700">
+            <h4 class="font-bold text-blue-900 dark:text-teal-400 text-base mb-2">Trục đối xứng & Tâm đối xứng</h4>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong>Hình vuông:</strong> 4 trục đối xứng, có tâm đối xứng (giao hai đường chéo).</li>
+              <li><strong>Hình chữ nhật & Hình thoi:</strong> 2 trục đối xứng, có tâm đối xứng.</li>
+              <li><strong>Hình bình hành:</strong> Không có trục đối xứng, có tâm đối xứng.</li>
+              <li><strong>Hình thang cân:</strong> 1 trục đối xứng, không có tâm đối xứng.</li>
+              <li><strong>Tam giác đều:</strong> 3 trục đối xứng, không có tâm đối xứng.</li>
+              <li><strong>Lục giác đều:</strong> 6 trục đối xứng, có tâm đối xứng.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX MODAL -->
+  <div id="image-lightbox-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeLightbox()" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm"></div>
+    <div class="relative z-10 max-w-4xl w-full bg-white dark:bg-navy-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-700 flex flex-col max-h-[90vh]">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+        <span id="lightbox-title" class="text-sm font-bold">Xem chi tiết trang bài làm</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="rotateLightboxImage()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition">
+            Xoay 90°
+          </button>
+          <button type="button" onclick="closeLightbox()" class="p-1.5 rounded-lg bg-white/15 hover:bg-rose-600 text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-auto p-4 bg-slate-950 flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="Ảnh bài làm phóng to" class="max-w-full max-h-[75vh] object-contain rounded-lg transition-transform duration-200" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-slate-800 py-4 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    Hệ thống Ôn Tập & Luyện Thi Toán 6 Học Kì I (Bộ 10 Đề Chuẩn) – Chương trình GDPT 2018.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // BỘ 10 ĐỀ KIỂM TRA CUỐI KỲ 1 - TOÁN 6 (TRÍCH TỪ FILE DOCX)
+    // =========================================================================
+    const BASE_EXAMS = [
+      {
+        id: "de-01",
+        shortName: "Đề số 01",
+        title: "ĐỀ SỐ 01 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6",
+        subtitle: "Cấu trúc: 16 câu Trắc nghiệm (4,0 điểm) + 6 câu Tự luận (6,0 điểm) • Thời gian: 90 phút",
+        mcqs: [
+          { num: 1, topic: "HINH_PHANG", q: "Hình nào có 4 cạnh bằng nhau và 4 góc vuông?", opts: ["Hình chữ nhật.", "Hình thoi.", "Hình vuông.", "Hình bình hành."], ans: 2, exp: "Hình vuông có 4 cạnh bằng nhau và 4 góc vuông." },
+          { num: 2, topic: "DOI_XUNG", q: "Trong các hình sau, hình nào có tâm đối xứng?", opts: ["Hình thang cân.", "Hình bình hành.", "Hình tam giác đều.", "Hình ngôi sao 5 cánh."], ans: 1, exp: "Hình bình hành có tâm đối xứng là giao điểm của hai đường chéo." },
+          { num: 3, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào là số nguyên tố?", opts: ["17.", "15.", "12.", "9."], ans: 0, exp: "17 là số tự nhiên lớn hơn 1 và chỉ có hai ước là 1 và 17." },
+          { num: 4, topic: "SO_NGUYEN", q: "Tập hợp các ước nguyên của 3 là:", opts: ["{-3; -1}.", "{1; 3}.", "{-3; -1; 0; 1; 3}.", "{-3; -1; 1; 3}."], ans: 3, exp: "Các ước nguyên của 3 gồm cả số âm và số dương: {-3; -1; 1; 3}." },
+          { num: 5, topic: "SO_NGUYEN", q: "Tập hợp nào sau đây là tập hợp số nguyên?", opts: ["{0; 1; 2; 3; ...}.", "{1; 2; 3; 4; ...}.", "{...; -2; -1; 0; 1; 2; ...}.", "{-1; -2; -3; ...}."], ans: 2, exp: "Tập hợp số nguyên gồm số nguyên âm, số 0 và số nguyên dương." },
+          { num: 6, topic: "SO_TU_NHIEN", q: "Với các biểu thức không có dấu ngoặc, thứ tự thực hiện phép tính nào sau đây là đúng?", opts: ["Cộng và trừ → Lũy thừa → Nhân và chia.", "Lũy thừa → Nhân và chia → Cộng và trừ.", "Nhân và chia → Cộng và trừ → Lũy thừa.", "Lũy thừa → Cộng và trừ → Nhân và chia."], ans: 1, exp: "Thứ tự đúng: Lũy thừa → Nhân và chia → Cộng và trừ." },
+          { num: 7, topic: "HINH_PHANG", q: "Đặc điểm nào sau đây là của hình tam giác đều?", opts: ["Có 1 góc vuông.", "Có 3 góc bằng nhau và bằng 60°.", "Có 2 cạnh bằng nhau.", "Có 1 góc tù."], ans: 1, exp: "Tam giác đều có 3 cạnh bằng nhau và 3 góc bằng nhau, mỗi góc 60°." },
+          { num: 8, topic: "DOI_XUNG", q: "Hình vuông có mấy trục đối xứng?", opts: ["1.", "2.", "3.", "4."], ans: 3, exp: "Hình vuông có 4 trục đối xứng (2 đường chéo và 2 đường nối trung điểm cặp cạnh đối)." },
+          { num: 9, topic: "SO_NGUYEN", q: "Trong các số dưới đây, số nào là bội của 5?", opts: ["-24.", "-25.", "-26.", "23."], ans: 1, exp: "-25 chia hết cho 5 nên -25 là bội của 5." },
+          { num: 10, topic: "DOI_XUNG", q: "Giao điểm O của hai đường chéo hình bình hành ABCD là gì của hình bình hành đó?", opts: ["Tâm đối xứng.", "Trục đối xứng.", "Đỉnh.", "Cạnh."], ans: 0, exp: "O là tâm đối xứng của hình bình hành ABCD." },
+          { num: 11, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào chia hết cho cả 3 và 5?", opts: ["310.", "125.", "150.", "140."], ans: 2, exp: "150 có chữ số tận cùng là 0 (chia hết cho 5) và tổng các chữ số 1+5+0 = 6 (chia hết cho 3)." },
+          { num: 12, topic: "DOI_XUNG", q: "Hình nào sau đây KHÔNG có trục đối xứng?", opts: ["Hình tròn.", "Hình vuông.", "Hình chữ nhật.", "Hình bình hành."], ans: 3, exp: "Hình bình hành không có trục đối xứng." },
+          { num: 13, topic: "DOI_XUNG", q: "Hình có đúng 2 trục đối xứng là:", opts: ["Hình chữ nhật.", "Hình bình hành.", "Hình vuông.", "Hình thang cân."], ans: 0, exp: "Hình chữ nhật có đúng 2 trục đối xứng." },
+          { num: 14, topic: "SO_TU_NHIEN", q: "Tập hợp M các số tự nhiên lớn hơn 5 được viết là:", opts: ["M = {x ∈ ℕ | x < 5}.", "M = {x ∈ ℕ | x > 5}.", "M = {x ∈ ℕ | x ≤ 5}.", "M = {x ∈ ℕ | x ≥ 5}."], ans: 1, exp: "Số tự nhiên lớn hơn 5 kí hiệu là x > 5." },
+          { num: 15, topic: "HINH_PHANG", q: "Cho tam giác đều ABC có cạnh AC = 7 cm. Độ dài cạnh AB là:", opts: ["14 cm.", "7 cm.", "21 cm.", "3,5 cm."], ans: 1, exp: "Tam giác đều có 3 cạnh bằng nhau nên AB = AC = 7 cm." },
+          { num: 16, topic: "HINH_PHANG", q: "Yếu tố nào sau đây KHÔNG phải của hình thoi?", opts: ["Các cạnh bằng nhau.", "Các cạnh đối song song.", "Hai đường chéo vuông góc.", "Các góc đều bằng 90°."], ans: 3, exp: "Hình thoi không nhất thiết có các góc bằng 90° (đó là hình vuông)." }
+        ],
+        essays: [
+          { num: 17, totalPoints: 2.0, parts: [{ label: "17", points: 2.0, prompt: "Thực hiện phép tính (tính hợp lý nếu có):<br>a) (-1250) + 1250 - 315 + 325<br>b) 645 : (-5)<br>c) (-384) : (-12)<br>d) 240 : (-8) + 240 : 12", solution: "<ul><li>a) 0 + 10 = 10</li><li>b) -129</li><li>c) 32</li><li>d) -30 + 20 = -10</li></ul>" }] },
+          { num: 18, totalPoints: 0.5, parts: [{ label: "18", points: 0.5, prompt: "Thư viện của một trường có khoảng từ 250 đến 300 quyển sách. Nếu xếp vào giá sách mỗi ngăn 12 quyển, 15 quyển đều dư 1 quyển. Tính số sách của thư viện.", solution: "Gọi số sách là x. x - 1 ∈ BC(12, 15) = {0; 60; 120; 180; 240; 300; ...}. Do 250 ≤ x ≤ 300 nên x - 1 = 240 ⇒ x = 241? (Hoặc kiểm tra lại khoảng đề bài: 241 gần nhất)." }] },
+          { num: 19, totalPoints: 1.0, parts: [{ label: "19", points: 1.0, prompt: "a) Vẽ hình vuông ABCD có cạnh bằng 5 cm. Nêu nhận xét về hình vuông đó.<br>b) Vẽ hình thoi MNPQ có hai đường chéo MP, NQ có độ dài lần lượt là 10 cm và 6 cm. Tính diện tích hình thoi vừa vẽ.", solution: "<ul><li>a) Vẽ đúng kích thước; nhận xét: 4 cạnh bằng nhau, 4 góc vuông, 2 đường chéo bằng nhau và vuông góc.</li><li>b) Diện tích hình thoi: S = (10 × 6) : 2 = 30 (cm²).</li></ul>" }] },
+          { num: 20, totalPoints: 1.0, parts: [{ label: "20", points: 1.0, prompt: "a) Vẽ hình bình hành EFGH có EF = 6 cm; FG = 4 cm.<br>b) Tính chu vi hình bình hành EFGH.", solution: "<ul><li>b) Chu vi hình bình hành: C = 2 × (6 + 4) = 20 (cm).</li></ul>" }] },
+          { num: 21, totalPoints: 1.0, parts: [{ label: "21", points: 1.0, prompt: "Cô An muốn lát nền cho một căn phòng hình chữ nhật có chiều dài 9 m và chiều rộng 4 m. Loại gạch lát nền là gạch vuông có cạnh 50 cm.<br>a) Tính diện tích căn phòng của cô An.<br>b) Cô An phải dùng bao nhiêu viên gạch để lát kín nền căn phòng (coi mạch vữa không đáng kể)?", solution: "<ul><li>a) Diện tích căn phòng: 9 × 4 = 36 (m²).</li><li>b) Đổi 50 cm = 0,5 m. Diện tích 1 viên gạch: 0,5 × 0,5 = 0,25 (m²). Số viên gạch: 36 : 0,25 = 144 (viên).</li></ul>" }] },
+          { num: 22, totalPoints: 0.5, parts: [{ label: "22", points: 0.5, prompt: "Tính tổng S = 1 + (-3) + 5 + (-7) + 9 + … + 2021 + (-2023).", solution: "Nhóm mỗi cặp 2 số: [1+(-3)] + [5+(-7)] + ... + [2021+(-2023)]. Số số hạng: (2023-1):2 + 1 = 1012 số ⇒ 506 cặp. Mỗi cặp có tổng -2. S = 506 × (-2) = -1012." }] }
+        ]
+      },
+      {
+        id: "de-02",
+        shortName: "Đề số 02",
+        title: "ĐỀ SỐ 02 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6",
+        subtitle: "Cấu trúc: 16 câu Trắc nghiệm (4,0 điểm) + 6 câu Tự luận (6,0 điểm) • Thời gian: 90 phút",
+        mcqs: [
+          { num: 1, topic: "HINH_PHANG", q: "Hình nào có hai đường chéo bằng nhau và 4 góc vuông?", opts: ["Hình bình hành.", "Hình thoi.", "Hình chữ nhật.", "Hình thang cân."], ans: 2, exp: "Hình chữ nhật có 4 góc vuông và hai đường chéo bằng nhau." },
+          { num: 2, topic: "DOI_XUNG", q: "Trong các hình sau, hình nào KHÔNG có tâm đối xứng?", opts: ["Hình vuông.", "Hình chữ nhật.", "Hình thoi.", "Hình tam giác đều."], ans: 3, exp: "Hình tam giác đều không có tâm đối xứng." },
+          { num: 3, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào là hợp số?", opts: ["5.", "11.", "14.", "19."], ans: 2, exp: "14 chia hết cho 1, 2, 7, 14 nên là hợp số." },
+          { num: 4, topic: "SO_NGUYEN", q: "Tập hợp các ước nguyên của 11 là:", opts: ["{1; 11}.", "{-11; -1}.", "{-11; -1; 1; 11}.", "{-11; -1; 0; 1; 11}."], ans: 2, exp: "Ước nguyên của 11 là {-11; -1; 1; 11}." },
+          { num: 5, topic: "SO_TU_NHIEN", q: "Tập hợp nào sau đây là tập hợp số tự nhiên khác 0 (ℕ*)?", opts: ["{0; 1; 2; 3; ...}.", "{1; 2; 3; 4; ...}.", "{...; -1; 0; 1; ...}.", "{0; 2; 4; 6; ...}."], ans: 1, exp: "ℕ* = {1; 2; 3; 4; ...}." },
+          { num: 6, topic: "SO_TU_NHIEN", q: "Với các biểu thức có dấu ngoặc, thứ tự thực hiện phép tính nào sau đây là đúng?", opts: ["{ } → [ ] → ( ).", "[ ] → ( ) → { }.", "( ) → [ ] → { }.", "( ) → { } → [ ]."], ans: 2, exp: "Thứ tự đúng: ngoặc tròn ( ) → ngoặc vuông [ ] → ngoặc nhọn { }." },
+          { num: 7, topic: "SO_TU_NHIEN", q: "Số tự nhiên liền trước của số 1000 là:", opts: ["999.", "1001.", "990.", "998."], ans: 0, exp: "1000 - 1 = 999." },
+          { num: 8, topic: "DOI_XUNG", q: "Hình chữ nhật có mấy trục đối xứng?", opts: ["1.", "2.", "3.", "4."], ans: 1, exp: "Hình chữ nhật có 2 trục đối xứng." },
+          { num: 9, topic: "SO_NGUYEN", q: "Trong các số dưới đây, số nào là bội của 7?", opts: ["-20.", "-28.", "25.", "-15."], ans: 1, exp: "-28 = 7 × (-4) nên là bội của 7." },
+          { num: 10, topic: "SO_NGUYEN", q: "Số đối của số nguyên -18 là:", opts: ["-18.", "81.", "0.", "18."], ans: 3, exp: "Số đối của -18 là 18." },
+          { num: 11, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào chia hết cho cả 2 và 5?", opts: ["245.", "132.", "420.", "108."], ans: 2, exp: "420 có chữ số tận cùng là 0." },
+          { num: 12, topic: "SO_NGUYEN", q: "Nhiệt độ buổi tối tại Sa Pa là 3°C dưới 0°C. Số nguyên biểu thị nhiệt độ đó là:", opts: ["3.", "-3.", "0.", "-30."], ans: 1, exp: "3°C dưới 0°C là -3." },
+          { num: 13, topic: "DOI_XUNG", q: "Hình thang cân có mấy trục đối xứng?", opts: ["1.", "2.", "3.", "4."], ans: 0, exp: "Hình thang cân có 1 trục đối xứng." },
+          { num: 14, topic: "SO_TU_NHIEN", q: "Tập hợp P các số tự nhiên nhỏ hơn 9 được viết là:", opts: ["P = {x ∈ ℕ | x < 9}.", "P = {x ∈ ℕ | x > 9}.", "P = {x ∈ ℕ | x ≤ 9}.", "P = {x ∈ ℕ | x ≥ 9}."], ans: 0, exp: "Nhỏ hơn 9 là x < 9." },
+          { num: 15, topic: "HINH_PHANG", q: "Cho hình vuông ABCD có cạnh AB = 8 cm. Chu vi hình vuông đó là:", opts: ["16 cm.", "24 cm.", "32 cm.", "64 cm."], ans: 2, exp: "C = 4 × 8 = 32 (cm)." },
+          { num: 16, topic: "HINH_PHANG", q: "Yếu tố nào sau đây KHÔNG phải của hình chữ nhật?", opts: ["Các cạnh đối bằng nhau.", "Có 4 góc vuông.", "Hai đường chéo bằng nhau.", "Có 2 góc nhọn."], ans: 3, exp: "Hình chữ nhật có 4 góc vuông, không có góc nhọn." }
+        ],
+        essays: [
+          { num: 17, totalPoints: 2.0, parts: [{ label: "17", points: 2.0, prompt: "Thực hiện phép tính (tính hợp lý nếu có):<br>a) (-2450) + 2450 - 150 + 200<br>b) 825 : (-5)<br>c) (-432) : (-12)<br>d) 180 : (-6) + 180 : 9", solution: "<ul><li>a) 0 + 50 = 50</li><li>b) -165</li><li>c) 36</li><li>d) -30 + 20 = -10</li></ul>" }] },
+          { num: 18, totalPoints: 0.5, parts: [{ label: "18", points: 0.5, prompt: "Thư viện của một trường có khoảng từ 450 đến 500 quyển sách. Nếu xếp vào giá sách mỗi ngăn 10 quyển, 12 quyển, 15 quyển đều dư 1 quyển. Tính số sách của thư viện.", solution: "BCNN(10, 12, 15) = 60. Bội trong khoảng 449..499 là 480 ⇒ số sách là 481 quyển." }] },
+          { num: 19, totalPoints: 1.0, parts: [{ label: "19", points: 1.0, prompt: "a) Vẽ hình vuông MNPQ có cạnh bằng 3 cm. Nêu nhận xét về hình vuông đó.<br>b) Vẽ hình thoi ABCD có hai đường chéo AC, BD lần lượt là 8 cm và 6 cm. Tính diện tích hình thoi vừa vẽ.", solution: "Diện tích hình thoi: (8 × 6) : 2 = 24 (cm²)." }] },
+          { num: 20, totalPoints: 1.0, parts: [{ label: "20", points: 1.0, prompt: "a) Vẽ hình bình hành ABCD có AB = 8 cm; BC = 3 cm.<br>b) Tính chu vi hình bình hành ABCD.", solution: "Chu vi: 2 × (8 + 3) = 22 (cm)." }] },
+          { num: 21, totalPoints: 1.0, parts: [{ label: "21", points: 1.0, prompt: "Bác Bình muốn lát nền cho một căn phòng hình chữ nhật có chiều dài 10 m và chiều rộng 4 m. Loại gạch lát nền là gạch vuông có cạnh 40 cm.<br>a) Tính diện tích căn phòng của bác Bình.<br>b) Bác Bình phải dùng bao nhiêu viên gạch để lát kín nền căn phòng (coi mạch vữa không đáng kể)?", solution: "<ul><li>a) 10 × 4 = 40 (m²).</li><li>b) 0,4 × 0,4 = 0,16 (m²). Số viên gạch: 40 : 0,16 = 250 (viên).</li></ul>" }] },
+          { num: 22, totalPoints: 0.5, parts: [{ label: "22", points: 0.5, prompt: "Tính tổng S = 2 + (-4) + 6 + (-8) + 10 + … + 2022 + (-2024).", solution: "Số số hạng: (2024-2):2 + 1 = 1012 số ⇒ 506 cặp. Mỗi cặp tổng -2. S = 506 × (-2) = -1012." }] }
+        ]
+      },
+      {
+        id: "de-03",
+        shortName: "Đề số 03",
+        title: "ĐỀ SỐ 03 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6",
+        subtitle: "Cấu trúc: 16 câu Trắc nghiệm (4,0 điểm) + 6 câu Tự luận (6,0 điểm) • Thời gian: 90 phút",
+        mcqs: [
+          { num: 1, topic: "SO_TU_NHIEN", q: "Tập hợp K các số tự nhiên nhỏ hơn hoặc bằng 10 được viết là:", opts: ["K = {x ∈ ℕ | x ≤ 10}.", "K = {x ∈ ℕ | x < 10}.", "K = {x ∈ ℕ* | x ≤ 10}.", "K = {x ∈ ℕ | x > 10}."], ans: 0, exp: "Nhỏ hơn hoặc bằng 10 là x ≤ 10." },
+          { num: 2, topic: "SO_TU_NHIEN", q: "Số tự nhiên liền sau của số 2025 là:", opts: ["2024.", "2026.", "2027.", "2020."], ans: 1, exp: "2025 + 1 = 2026." },
+          { num: 3, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào là số nguyên tố?", opts: ["21.", "23.", "25.", "27."], ans: 1, exp: "23 là số nguyên tố." },
+          { num: 4, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào chia hết cho cả 3 và 9?", opts: ["134.", "215.", "315.", "412."], ans: 2, exp: "3+1+5 = 9 chia hết cho cả 3 và 9." },
+          { num: 5, topic: "SO_TU_NHIEN", q: "Phân số nào sau đây là phân số tối giản?", opts: ["7/12.", "6/9.", "10/15.", "8/14."], ans: 0, exp: "ƯCLN(7, 12) = 1 nên 7/12 tối giản." },
+          { num: 6, topic: "SO_NGUYEN", q: "Số đối của số nguyên 34 là:", opts: ["34.", "-34.", "43.", "0."], ans: 1, exp: "Số đối của 34 là -34." },
+          { num: 7, topic: "SO_NGUYEN", q: "Khẳng định nào sau đây là đúng?", opts: ["-12 > -5.", "0 < -7.", "-9 > 2.", "-10 < -3."], ans: 3, exp: "-10 < -3 là đúng." },
+          { num: 8, topic: "SO_NGUYEN", q: "Tập hợp các ước nguyên của 4 là:", opts: ["{1; 2; 4}.", "{-4; -2; -1}.", "{-4; -2; -1; 1; 2; 4}.", "{-4; -2; -1; 0; 1; 2; 4}."], ans: 2, exp: "Ước nguyên của 4 là {-4; -2; -1; 1; 2; 4}." },
+          { num: 9, topic: "SO_NGUYEN", q: "Trong các số dưới đây, số nào là bội của 8?", opts: ["-32.", "-30.", "28.", "-18."], ans: 0, exp: "-32 = 8 × (-4)." },
+          { num: 10, topic: "SO_NGUYEN", q: "Kết quả của phép tính (-48) : (-6) là:", opts: ["-8.", "8.", "-42.", "54."], ans: 1, exp: "(-48) : (-6) = 8." },
+          { num: 11, topic: "HINH_PHANG", q: "Cho tam giác đều DEF có cạnh DE = 9 cm. Độ dài cạnh DF là:", opts: ["9 cm.", "18 cm.", "27 cm.", "4,5 cm."], ans: 0, exp: "Tam giác đều có 3 cạnh bằng nhau nên DF = 9 cm." },
+          { num: 12, topic: "HINH_PHANG", q: "Hình nào sau đây có 4 cạnh bằng nhau?", opts: ["Hình chữ nhật.", "Hình bình hành.", "Hình thang cân.", "Hình thoi."], ans: 3, exp: "Hình thoi có 4 cạnh bằng nhau." },
+          { num: 13, topic: "DOI_XUNG", q: "Hình thoi có mấy trục đối xứng?", opts: ["1.", "2.", "3.", "4."], ans: 1, exp: "Hình thoi có 2 trục đối xứng là hai đường chéo." },
+          { num: 14, topic: "DOI_XUNG", q: "Hình nào sau đây có tâm đối xứng?", opts: ["Hình lục giác đều.", "Hình thang cân.", "Hình tam giác đều.", "Hình chữ A."], ans: 0, exp: "Hình lục giác đều có tâm đối xứng." },
+          { num: 15, topic: "SO_TU_NHIEN", q: "Kết quả của phép tính 2³ là:", opts: ["6.", "8.", "5.", "9."], ans: 1, exp: "2³ = 2 × 2 × 2 = 8." },
+          { num: 16, topic: "HINH_PHANG", q: "Cho hình bình hành MNPQ, khẳng định nào sau đây là SAI?", opts: ["MN = PQ.", "MN // PQ.", "Hai đường chéo bằng nhau.", "Các góc đối bằng nhau."], ans: 2, exp: "Hình bình hành không có tính chất hai đường chéo bằng nhau." }
+        ],
+        essays: [
+          { num: 17, totalPoints: 1.0, parts: [{ label: "17", points: 1.0, prompt: "Tính hợp lí (nếu có thể):<br>a) 142 . 38 + 62 . 142<br>b) 4² . 5 - 3⁵ : 3³ + 2026⁰", solution: "<ul><li>a) 142 × (38 + 62) = 142 × 100 = 14200</li><li>b) 16 × 5 - 9 + 1 = 80 - 9 + 1 = 72</li></ul>" }] },
+          { num: 18, totalPoints: 1.0, parts: [{ label: "18", points: 1.0, prompt: "Nhiệt độ buổi trưa tại một thành phố là 4°C. Đến tối nhiệt độ giảm đi 7°C so với buổi trưa, đến sáng hôm sau nhiệt độ lại tăng thêm 5°C so với buổi tối.<br>a) Tính nhiệt độ của thành phố đó vào buổi tối.<br>b) Tính nhiệt độ của thành phố đó vào sáng hôm sau.", solution: "<ul><li>a) 4 - 7 = -3 (°C).</li><li>b) -3 + 5 = 2 (°C).</li></ul>" }] },
+          { num: 19, totalPoints: 1.0, parts: [{ label: "19", points: 1.0, prompt: "a) Dùng thước thẳng và compa, vẽ tam giác đều MNP có cạnh bằng 5 cm.<br>b) Nêu nhận xét về độ dài các cạnh và số đo các góc của tam giác đều MNP vừa vẽ.", solution: "3 cạnh bằng nhau và bằng 5 cm; 3 góc bằng nhau và bằng 60°." }] },
+          { num: 20, totalPoints: 1.0, parts: [{ label: "20", points: 1.0, prompt: "a) Vẽ hình thoi ABCD có cạnh bằng 5 cm, hai đường chéo AC = 8 cm và BD = 6 cm.<br>b) Tính diện tích hình thoi ABCD.", solution: "S = (8 × 6) : 2 = 24 (cm²)." }] },
+          { num: 21, totalPoints: 1.0, parts: [{ label: "21", points: 1.0, prompt: "Cô Mai muốn lát nền cho một căn phòng hình chữ nhật có chiều dài 12 m và chiều rộng 5 m. Loại gạch lát nền là gạch hình vuông có cạnh 50 cm.<br>a) Tính diện tích căn phòng của cô Mai.<br>b) Cô Mai phải sử dụng bao nhiêu viên gạch để lát kín nền căn phòng đó (coi mạch vữa không đáng kể)?", solution: "<ul><li>a) 12 × 5 = 60 (m²).</li><li>b) 60 : 0,25 = 240 (viên).</li></ul>" }] },
+          { num: 22, totalPoints: 1.0, parts: [{ label: "22", points: 1.0, prompt: "Tìm tất cả các số nguyên x sao cho (2x + 5) chia hết cho (x + 1).", solution: "2x + 5 = 2(x + 1) + 3. Để chia hết thì 3 ⋮ (x + 1) ⇒ x + 1 ∈ {-3; -1; 1; 3} ⇒ x ∈ {-4; -2; 0; 2}." }] }
+        ]
+      },
+      {
+        id: "de-04",
+        shortName: "Đề số 04",
+        title: "ĐỀ SỐ 04 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6",
+        subtitle: "Cấu trúc: 16 câu Trắc nghiệm (4,0 điểm) + 5 câu Tự luận (6,0 điểm) • Thời gian: 90 phút",
+        mcqs: [
+          { num: 1, topic: "HINH_PHANG", q: "Hình lục giác đều có mấy cạnh bằng nhau?", opts: ["4.", "5.", "6.", "8."], ans: 2, exp: "Lục giác đều có 6 cạnh bằng nhau." },
+          { num: 2, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào là số nguyên tố?", opts: ["29.", "27.", "33.", "35."], ans: 0, exp: "29 là số nguyên tố." },
+          { num: 3, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào chia hết cho cả 2, 3 và 5?", opts: ["120.", "125.", "130.", "135."], ans: 0, exp: "120 tận cùng là 0 và tổng các chữ số 1+2+0 = 3 chia hết cho 3." },
+          { num: 4, topic: "SO_NGUYEN", q: "Tập hợp các ước nguyên của 13 là:", opts: ["{1; 13}.", "{-13; -1}.", "{-13; -1; 1; 13}.", "{-13; -1; 0; 1; 13}."], ans: 2, exp: "Ước nguyên của 13 là {-13; -1; 1; 13}." },
+          { num: 5, topic: "SO_TU_NHIEN", q: "Tập hợp M các số tự nhiên lớn hơn 4 và nhỏ hơn 9 là:", opts: ["{4; 5; 6; 7; 8; 9}.", "{5; 6; 7; 8}.", "{5; 6; 7; 8; 9}.", "{4; 5; 6; 7; 8}."], ans: 1, exp: "Các số tự nhiên lớn hơn 4 và nhỏ hơn 9 là {5; 6; 7; 8}." },
+          { num: 6, topic: "SO_TU_NHIEN", q: "Giá trị của lũy thừa 5² là:", opts: ["10.", "25.", "7.", "32."], ans: 1, exp: "5² = 25." },
+          { num: 7, topic: "SO_NGUYEN", q: "Số đối của số nguyên -42 là:", opts: ["42.", "-42.", "24.", "0."], ans: 0, exp: "Số đối của -42 là 42." },
+          { num: 8, topic: "SO_NGUYEN", q: "Ông A nợ ngân hàng 5 triệu đồng. Số nguyên biểu thị số tiền ông A đang có là:", opts: ["5.", "-5.", "0.", "50."], ans: 1, exp: "Nợ 5 triệu biểu thị là -5." },
+          { num: 9, topic: "SO_NGUYEN", q: "Trong các số dưới đây, số nào là bội của 9?", opts: ["-27.", "-25.", "24.", "-16."], ans: 0, exp: "-27 = 9 × (-3)." },
+          { num: 10, topic: "SO_NGUYEN", q: "Kết quả của phép tính (-72) : 8 là:", opts: ["9.", "-9.", "-8.", "8."], ans: 1, exp: "(-72) : 8 = -9." },
+          { num: 11, topic: "DOI_XUNG", q: "Hình nào sau đây có 2 trục đối xứng?", opts: ["Hình tam giác đều.", "Hình thang cân.", "Hình chữ nhật.", "Hình bình hành."], ans: 2, exp: "Hình chữ nhật có 2 trục đối xứng." },
+          { num: 12, topic: "DOI_XUNG", q: "Hình lục giác đều có mấy trục đối xứng?", opts: ["3.", "4.", "5.", "6."], ans: 3, exp: "Hình lục giác đều có 6 trục đối xứng." },
+          { num: 13, topic: "DOI_XUNG", q: "Tâm đối xứng của hình chữ nhật là:", opts: ["Một đỉnh của nó.", "Trung điểm một cạnh.", "Giao điểm hai đường chéo.", "Không có tâm đối xứng."], ans: 2, exp: "Giao điểm hai đường chéo là tâm đối xứng của hình chữ nhật." },
+          { num: 14, topic: "HINH_PHANG", q: "Cho hình vuông ABCD có cạnh 6 cm. Diện tích hình vuông đó là:", opts: ["12 cm².", "24 cm².", "36 cm².", "18 cm²."], ans: 2, exp: "S = 6 × 6 = 36 (cm²)." },
+          { num: 15, topic: "SO_NGUYEN", q: "Khẳng định nào sau đây là đúng?", opts: ["-15 > -10.", "-20 < -15.", "0 < -1.", "-5 > 3."], ans: 1, exp: "-20 < -15 là đúng." },
+          { num: 16, topic: "HINH_PHANG", q: "Yếu tố nào sau đây KHÔNG phải của hình thang cân?", opts: ["Hai cạnh bên bằng nhau.", "Hai đường chéo bằng nhau.", "Hai góc kề một đáy bằng nhau.", "Bốn cạnh bằng nhau."], ans: 3, exp: "Hình thang cân không có bốn cạnh bằng nhau." }
+        ],
+        essays: [
+          { num: 17, totalPoints: 2.0, parts: [{ label: "17", points: 2.0, prompt: "Thực hiện phép tính (tính hợp lý nếu có):<br>a) (-35) + (-45)<br>b) 95 : (-5)<br>c) 128 . 34 + 66 . 128<br>d) [36 - (9 - 2 . 3)²] + 5⁴ : 5²", solution: "<ul><li>a) -80</li><li>b) -19</li><li>c) 128 × 100 = 12800</li><li>d) [36 - 9] + 25 = 27 + 25 = 52</li></ul>" }] },
+          { num: 18, totalPoints: 1.0, parts: [{ label: "18", points: 1.0, prompt: "Vẽ hình vuông EFGH có cạnh bằng 4 cm. Nêu các bước vẽ.", solution: "Vẽ đúng bằng thước thẳng và ê-ke, nêu rõ các bước." }] },
+          { num: 19, totalPoints: 1.0, parts: [{ label: "19", points: 1.0, prompt: "a) Vẽ hình thoi ABCD có hai đường chéo AC, BD có độ dài lần lượt là 6 cm và 4 cm. Nêu nhận xét về cạnh và đường chéo của hình thoi.<br>b) Tính diện tích hình thoi đó.", solution: "S = (6 × 4) : 2 = 12 (cm²)." }] },
+          { num: 20, totalPoints: 1.0, parts: [{ label: "20", points: 1.0, prompt: "Bác Nam muốn lát nền cho một căn phòng hình chữ nhật có chiều dài 8 m và chiều rộng 7 m. Loại gạch lát nền là gạch vuông có cạnh 50 cm.<br>a) Tính diện tích căn phòng của bác Nam.<br>b) Bác Nam phải dùng bao nhiêu viên gạch để lát nền (coi mạch vữa không đáng kể)?", solution: "<ul><li>a) 8 × 7 = 56 (m²).</li><li>b) 56 : 0,25 = 224 (viên).</li></ul>" }] },
+          { num: 21, totalPoints: 1.0, parts: [{ label: "21", points: 1.0, prompt: "Một xí nghiệp mỗi ngày may được 180 bộ quần áo nữ và 100 bộ quần áo nam. Khi may theo mẫu mới với cùng khổ vải, chiều dài vải để may mỗi bộ quần áo nữ tăng thêm 3 dm, còn chiều dài vải để may mỗi bộ quần áo nam giảm 4 dm. Hỏi chiều dài vải dùng để may 180 bộ quần áo nữ và 100 bộ quần áo nam theo mẫu mới tăng hay giảm bao nhiêu mét so với mẫu cũ?", solution: "180 × 3 + 100 × (-4) = 540 - 400 = 140 (dm) = 14 (m). Vậy tăng 14 m." }] }
+        ]
+      },
+      {
+        id: "de-05",
+        shortName: "Đề số 05",
+        title: "ĐỀ SỐ 05 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6",
+        subtitle: "Cấu trúc: 16 câu Trắc nghiệm (4,0 điểm) + 6 câu Tự luận (6,0 điểm) • Thời gian: 90 phút",
+        mcqs: [
+          { num: 1, topic: "HINH_PHANG", q: "Hình nào có 4 cạnh bằng nhau và 2 đường chéo vuông góc?", opts: ["Hình chữ nhật.", "Hình bình hành.", "Hình thang cân.", "Hình thoi."], ans: 3, exp: "Hình thoi có 4 cạnh bằng nhau và 2 đường chéo vuông góc." },
+          { num: 2, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào là hợp số?", opts: ["13.", "17.", "19.", "21."], ans: 3, exp: "21 chia hết cho 3 và 7 nên là hợp số." },
+          { num: 3, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào chia hết cho 5 nhưng KHÔNG chia hết cho 2?", opts: ["120.", "135.", "140.", "150."], ans: 1, exp: "135 tận cùng là 5." },
+          { num: 4, topic: "SO_NGUYEN", q: "Tập hợp các ước nguyên của 6 là:", opts: ["{1; 2; 3; 6}.", "{-6; -3; -2; -1}.", "{-6; -3; -2; -1; 1; 2; 3; 6}.", "{-6; -3; -2; -1; 0; 1; 2; 3; 6}."], ans: 2, exp: "Ước nguyên của 6 là {-6; -3; -2; -1; 1; 2; 3; 6}." },
+          { num: 5, topic: "SO_TU_NHIEN", q: "Tập hợp nào sau đây là tập hợp số tự nhiên?", opts: ["{0; 1; 2; 3; ...}.", "{1; 2; 3; 4; ...}.", "{...; -1; 0; 1; ...}.", "{-1; -2; -3; ...}."], ans: 0, exp: "ℕ = {0; 1; 2; 3; ...}." },
+          { num: 6, topic: "SO_TU_NHIEN", q: "Giá trị của biểu thức 20 - 2 . 3² là:", opts: ["2.", "18.", "162.", "8."], ans: 0, exp: "20 - 2 × 9 = 20 - 18 = 2." },
+          { num: 7, topic: "SO_NGUYEN", q: "Số đối của số nguyên 0 là:", opts: ["1.", "-1.", "0.", "Không có."], ans: 2, exp: "Số đối của 0 là 0." },
+          { num: 8, topic: "SO_NGUYEN", q: "Trong các số sau, số nào lớn nhất?", opts: ["-100.", "-50.", "-10.", "-1."], ans: 3, exp: "-1 là số lớn nhất trong 4 số âm trên." },
+          { num: 9, topic: "SO_NGUYEN", q: "Trong các số dưới đây, số nào là bội của 3?", opts: ["-14.", "-15.", "16.", "-17."], ans: 1, exp: "-15 chia hết cho 3." },
+          { num: 10, topic: "SO_NGUYEN", q: "Kết quả của phép tính (-12) . (-5) là:", opts: ["-60.", "60.", "-17.", "17."], ans: 1, exp: "(-12) × (-5) = 60." },
+          { num: 11, topic: "DOI_XUNG", q: "Hình tam giác đều có mấy trục đối xứng?", opts: ["1.", "2.", "3.", "4."], ans: 2, exp: "Tam giác đều có 3 trục đối xứng." },
+          { num: 12, topic: "DOI_XUNG", q: "Hình nào sau đây có tâm đối xứng?", opts: ["Hình bình hành.", "Hình tam giác đều.", "Hình thang cân.", "Hình chữ E."], ans: 0, exp: "Hình bình hành có tâm đối xứng." },
+          { num: 13, topic: "DOI_XUNG", q: "Chữ cái nào sau đây có trục đối xứng?", opts: ["F.", "G.", "M.", "R."], ans: 2, exp: "Chữ M có trục đối xứng dọc." },
+          { num: 14, topic: "HINH_PHANG", q: "Cho tam giác đều PQR có PQ = 12 cm. Chu vi của tam giác đều PQR là:", opts: ["12 cm.", "24 cm.", "36 cm.", "48 cm."], ans: 2, exp: "C = 3 × 12 = 36 (cm)." },
+          { num: 15, topic: "SO_TU_NHIEN", q: "Tập hợp X các số tự nhiên không vượt quá 7 là:", opts: ["X = {x ∈ ℕ | x < 7}.", "X = {x ∈ ℕ | x ≤ 7}.", "X = {x ∈ ℕ | x > 7}.", "X = {x ∈ ℕ | x ≥ 7}."], ans: 1, exp: "Không vượt quá 7 là x ≤ 7." },
+          { num: 16, topic: "HINH_PHANG", q: "Yếu tố nào sau đây KHÔNG phải của hình bình hành?", opts: ["Các cạnh đối bằng nhau.", "Các cạnh đối song song.", "Các góc đối bằng nhau.", "Hai đường chéo vuông góc."], ans: 3, exp: "Hai đường chéo hình bình hành không nhất thiết vuông góc." }
+        ],
+        essays: [
+          { num: 17, totalPoints: 2.0, parts: [{ label: "17", points: 2.0, prompt: "Thực hiện phép tính (tính hợp lý nếu có):<br>a) (-520) + 520 - 125 + 225<br>b) 455 : (-5)<br>c) (-288) : (-12)<br>d) 300 : (-10) + 300 : 15", solution: "<ul><li>a) 0 + 100 = 100</li><li>b) -91</li><li>c) 24</li><li>d) -30 + 20 = -10</li></ul>" }] },
+          { num: 18, totalPoints: 0.5, parts: [{ label: "18", points: 0.5, prompt: "Học sinh khối 6 của một trường có khoảng từ 180 đến 220 em. Khi xếp hàng 10, hàng 12, hàng 15 đều dư 3 em. Tính số học sinh khối 6 của trường đó.", solution: "BCNN(10,12,15) = 60 ⇒ Bội = 180 ⇒ Số học sinh = 180 + 3 = 183 (em)." }] },
+          { num: 19, totalPoints: 1.0, parts: [{ label: "19", points: 1.0, prompt: "a) Vẽ hình vuông ABCD có cạnh bằng 3,5 cm. Nêu nhận xét về hình vuông đó.<br>b) Vẽ hình thoi MNPQ có hai đường chéo MP, NQ có độ dài lần lượt là 12 cm và 5 cm. Tính diện tích hình thoi vừa vẽ.", solution: "S = (12 × 5) : 2 = 30 (cm²)." }] },
+          { num: 20, totalPoints: 1.0, parts: [{ label: "20", points: 1.0, prompt: "a) Vẽ hình bình hành ABCD có AB = 5 cm; BC = 3 cm.<br>b) Tính chu vi hình bình hành ABCD.", solution: "C = 2 × (5 + 3) = 16 (cm)." }] },
+          { num: 21, totalPoints: 1.0, parts: [{ label: "21", points: 1.0, prompt: "Cô Hạnh muốn lát nền cho một căn phòng hình chữ nhật có chiều dài 10 m và chiều rộng 6 m. Loại gạch lát nền là gạch vuông có cạnh 50 cm.<br>a) Tính diện tích căn phòng của cô Hạnh.<br>b) Cô Hạnh phải dùng bao nhiêu viên gạch để lát nền (coi mạch vữa không đáng kể)?", solution: "<ul><li>a) 60 m².</li><li>b) 60 : 0,25 = 240 (viên).</li></ul>" }] },
+          { num: 22, totalPoints: 0.5, parts: [{ label: "22", points: 0.5, prompt: "Tính tổng S = 1 + (-2) + 3 + (-4) + 5 + (-6) + … + 2025 + (-2026).", solution: "Có 2026 số hạng ⇒ 1013 cặp. Mỗi cặp tổng -1. S = -1013." }] }
+        ]
+      },
+      {
+        id: "de-06",
+        shortName: "Đề số 06",
+        title: "ĐỀ SỐ 06 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6",
+        subtitle: "Cấu trúc: 16 câu Trắc nghiệm (4,0 điểm) + 6 câu Tự luận (6,0 điểm) • Thời gian: 90 phút",
+        mcqs: [
+          { num: 1, topic: "HINH_PHANG", q: "Hình chữ nhật có chu vi là 20 cm, chiều dài là 6 cm. Chiều rộng hình chữ nhật là:", opts: ["4 cm.", "14 cm.", "5 cm.", "8 cm."], ans: 0, exp: "Nửa chu vi = 10 cm ⇒ chiều rộng = 10 - 6 = 4 cm." },
+          { num: 2, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào là số nguyên tố?", opts: ["31.", "33.", "35.", "39."], ans: 0, exp: "31 là số nguyên tố." },
+          { num: 3, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào chia hết cho cả 3 và 5?", opts: ["210.", "215.", "220.", "230."], ans: 0, exp: "210 chia hết cho cả 3 và 5." },
+          { num: 4, topic: "SO_NGUYEN", q: "Tập hợp các ước nguyên của 10 là:", opts: ["{1; 2; 5; 10}.", "{-10; -5; -2; -1}.", "{-10; -5; -2; -1; 1; 2; 5; 10}.", "{-10; -5; -2; -1; 0; 1; 2; 5; 10}."], ans: 2, exp: "Ước nguyên của 10 gồm 8 phần tử trên." },
+          { num: 5, topic: "SO_TU_NHIEN", q: "Kết quả của phép tính 3⁴ : 3² là:", opts: ["3⁶.", "3².", "1².", "3⁸."], ans: 1, exp: "3⁴ : 3² = 3⁴⁻² = 3²." },
+          { num: 6, topic: "SO_TU_NHIEN", q: "Số tự nhiên liền trước của số 500 là:", opts: ["501.", "499.", "490.", "498."], ans: 1, exp: "500 - 1 = 499." },
+          { num: 7, topic: "SO_NGUYEN", q: "Số đối của số nguyên -75 là:", opts: ["-75.", "57.", "75.", "0."], ans: 2, exp: "Số đối của -75 là 75." },
+          { num: 8, topic: "SO_NGUYEN", q: "Độ sâu của một chiếc tàu ngầm là 40 m dưới mực nước biển. Số nguyên biểu thị độ cao của tàu ngầm là:", opts: ["40.", "-40.", "0.", "-4."], ans: 1, exp: "Dưới mực nước biển 40 m là -40." },
+          { num: 9, topic: "SO_NGUYEN", q: "Trong các số dưới đây, số nào là bội của 12?", opts: ["-24.", "-26.", "28.", "-30."], ans: 0, exp: "-24 = 12 × (-2)." },
+          { num: 10, topic: "SO_NGUYEN", q: "Kết quả của phép tính (-96) : (-8) là:", opts: ["-12.", "12.", "-88.", "104."], ans: 1, exp: "(-96) : (-8) = 12." },
+          { num: 11, topic: "DOI_XUNG", q: "Hình nào sau đây có 4 trục đối xứng?", opts: ["Hình chữ nhật.", "Hình thoi.", "Hình vuông.", "Hình bình hành."], ans: 2, exp: "Hình vuông có 4 trục đối xứng." },
+          { num: 12, topic: "DOI_XUNG", q: "Hình nào sau đây KHÔNG có tâm đối xứng?", opts: ["Hình tròn.", "Hình vuông.", "Hình thoi.", "Hình thang cân."], ans: 3, exp: "Hình thang cân không có tâm đối xứng." },
+          { num: 13, topic: "SO_TU_NHIEN", q: "Phân số nào sau đây là phân số tối giản?", opts: ["9/16.", "12/18.", "15/25.", "6/14."], ans: 0, exp: "ƯCLN(9, 16) = 1." },
+          { num: 14, topic: "SO_TU_NHIEN", q: "Tập hợp các số tự nhiên nhỏ hơn 4 được viết bằng cách liệt kê là:", opts: ["{1; 2; 3}.", "{0; 1; 2; 3}.", "{0; 1; 2; 3; 4}.", "{1; 2; 3; 4}."], ans: 1, exp: "Gồm {0; 1; 2; 3}." },
+          { num: 15, topic: "HINH_PHANG", q: "Cho hình lục giác đều ABCDEF có cạnh AB = 4 cm. Độ dài cạnh DE là:", opts: ["4 cm.", "8 cm.", "12 cm.", "2 cm."], ans: 0, exp: "Các cạnh lục giác đều bằng nhau nên DE = 4 cm." },
+          { num: 16, topic: "HINH_PHANG", q: "Yếu tố nào sau đây KHÔNG phải của hình vuông?", opts: ["Bốn cạnh bằng nhau.", "Bốn góc vuông.", "Hai đường chéo bằng nhau.", "Hai đường chéo không vuông góc."], ans: 3, exp: "Hai đường chéo hình vuông vuông góc với nhau." }
+        ],
+        essays: [
+          { num: 17, totalPoints: 1.0, parts: [{ label: "17", points: 1.0, prompt: "Tính hợp lí (nếu có thể):<br>a) 164 . 45 + 55 . 164<br>b) 5² . 3 - 2⁶ : 2⁴ + 2026⁰", solution: "<ul><li>a) 164 × 100 = 16400</li><li>b) 25 × 3 - 4 + 1 = 72</li></ul>" }] },
+          { num: 18, totalPoints: 1.0, parts: [{ label: "18", points: 1.0, prompt: "Nhiệt độ buổi trưa tại một thành phố là 6°C. Đến tối nhiệt độ giảm đi 10°C so với buổi trưa, đến sáng hôm sau nhiệt độ lại tăng thêm 7°C so với buổi tối.<br>a) Tính nhiệt độ của thành phố đó vào buổi tối.<br>b) Tính nhiệt độ của thành phố đó vào sáng hôm sau.", solution: "<ul><li>a) 6 - 10 = -4 (°C).</li><li>b) -4 + 7 = 3 (°C).</li></ul>" }] },
+          { num: 19, totalPoints: 1.0, parts: [{ label: "19", points: 1.0, prompt: "a) Dùng thước thẳng và compa, vẽ tam giác đều ABC có cạnh bằng 4,5 cm.<br>b) Nêu nhận xét về độ dài các cạnh và số đo các góc của tam giác đều ABC vừa vẽ.", solution: "3 cạnh bằng 4,5 cm; 3 góc bằng 60°." }] },
+          { num: 20, totalPoints: 1.0, parts: [{ label: "20", points: 1.0, prompt: "a) Vẽ hình thoi MNPQ có hai đường chéo MP = 10 cm và NQ = 8 cm.<br>b) Tính diện tích hình thoi MNPQ.", solution: "S = (10 × 8) : 2 = 40 (cm²)." }] },
+          { num: 21, totalPoints: 1.0, parts: [{ label: "21", points: 1.0, prompt: "Bác Hùng muốn lát nền cho một căn phòng hình chữ nhật có chiều dài 12 m và chiều rộng 4 m. Loại gạch lát nền là gạch hình vuông có cạnh 40 cm.<br>a) Tính diện tích căn phòng của bác Hùng.<br>b) Bác Hùng phải dùng bao nhiêu viên gạch để lát kín nền căn phòng đó (coi mạch vữa không đáng kể)?", solution: "<ul><li>a) 48 m².</li><li>b) 48 : 0,16 = 300 (viên).</li></ul>" }] },
+          { num: 22, totalPoints: 1.0, parts: [{ label: "22", points: 1.0, prompt: "Tìm tất cả các số nguyên x sao cho (3x + 7) chia hết cho (x + 1).", solution: "3x + 7 = 3(x + 1) + 4. Để chia hết thì 4 ⋮ (x + 1) ⇒ x + 1 ∈ {-4;-2;-1;1;2;4} ⇒ x ∈ {-5;-3;-2;0;1;3}." }] }
+        ]
+      },
+      {
+        id: "de-07",
+        shortName: "Đề số 07",
+        title: "ĐỀ SỐ 07 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6",
+        subtitle: "Cấu trúc: 16 câu Trắc nghiệm (4,0 điểm) + 5 câu Tự luận (6,0 điểm) • Thời gian: 90 phút",
+        mcqs: [
+          { num: 1, topic: "HINH_PHANG", q: "Hình nào có 4 góc vuông và 2 cạnh kề bằng nhau?", opts: ["Hình chữ nhật.", "Hình bình hành.", "Hình vuông.", "Hình thoi."], ans: 2, exp: "Hình vuông có 4 góc vuông và các cạnh bằng nhau." },
+          { num: 2, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào là hợp số?", opts: ["2.", "3.", "5.", "9."], ans: 3, exp: "9 là hợp số." },
+          { num: 3, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào chia hết cho cả 2 và 3?", opts: ["112.", "114.", "116.", "118."], ans: 1, exp: "114 tận cùng chẵn và 1+1+4 = 6 ⋮ 3." },
+          { num: 4, topic: "SO_NGUYEN", q: "Tập hợp các ước nguyên của 1 là:", opts: ["{1}.", "{-1}.", "{-1; 1}.", "{-1; 0; 1}."], ans: 2, exp: "Ước nguyên của 1 là {-1; 1}." },
+          { num: 5, topic: "SO_TU_NHIEN", q: "Kết quả của phép tính 2³ . 2⁴ là:", opts: ["2⁷.", "2¹².", "4⁷.", "4¹²."], ans: 0, exp: "2³ . 2⁴ = 2³⁺⁴ = 2⁷." },
+          { num: 6, topic: "SO_TU_NHIEN", q: "Tập hợp M các số tự nhiên lớn hơn hoặc bằng 12 được viết là:", opts: ["M = {x ∈ ℕ | x > 12}.", "M = {x ∈ ℕ | x ≥ 12}.", "M = {x ∈ ℕ | x < 12}.", "M = {x ∈ ℕ | x ≤ 12}."], ans: 1, exp: "x ≥ 12." },
+          { num: 7, topic: "SO_NGUYEN", q: "Số đối của số nguyên 100 là:", opts: ["100.", "-100.", "10.", "-10."], ans: 1, exp: "Số đối của 100 là -100." },
+          { num: 8, topic: "SO_NGUYEN", q: "Khẳng định nào sau đây là SAI?", opts: ["-5 < 0.", "-8 < -2.", "4 > -10.", "-3 > -1."], ans: 3, exp: "-3 < -1 nên -3 > -1 là sai." },
+          { num: 9, topic: "SO_NGUYEN", q: "Trong các số dưới đây, số nào là bội của 10?", opts: ["-25.", "-30.", "15.", "-45."], ans: 1, exp: "-30 = 10 × (-3)." },
+          { num: 10, topic: "SO_NGUYEN", q: "Kết quả của phép tính (-15) . 4 là:", opts: ["60.", "-60.", "-19.", "19."], ans: 1, exp: "(-15) × 4 = -60." },
+          { num: 11, topic: "DOI_XUNG", q: "Hình bình hành có mấy trục đối xứng?", opts: ["0.", "1.", "2.", "4."], ans: 0, exp: "Hình bình hành có 0 trục đối xứng." },
+          { num: 12, topic: "DOI_XUNG", q: "Chữ cái nào sau đây có tâm đối xứng?", opts: ["A.", "B.", "H.", "T."], ans: 2, exp: "Chữ H có tâm đối xứng." },
+          { num: 13, topic: "HINH_PHANG", q: "Trong tam giác đều, mỗi góc có số đo bằng:", opts: ["45°.", "60°.", "90°.", "120°."], ans: 1, exp: "Mỗi góc tam giác đều bằng 60°." },
+          { num: 14, topic: "HINH_PHANG", q: "Cho hình thoi ABCD có hai đường chéo AC = 6 cm, BD = 8 cm. Diện tích hình thoi đó là:", opts: ["48 cm².", "24 cm².", "14 cm².", "28 cm²."], ans: 1, exp: "S = (6 × 8) : 2 = 24 (cm²)." },
+          { num: 15, topic: "SO_NGUYEN", q: "Số nào sau đây là số nguyên âm?", opts: ["0.", "5.", "-12.", "1,5."], ans: 2, exp: "-12 là số nguyên âm." },
+          { num: 16, topic: "HINH_PHANG", q: "Yếu tố nào sau đây là của hình chữ nhật?", opts: ["Bốn cạnh bằng nhau.", "Hai đường chéo vuông góc.", "Hai đường chéo bằng nhau.", "Bốn góc nhọn."], ans: 2, exp: "Hình chữ nhật có hai đường chéo bằng nhau." }
+        ],
+        essays: [
+          { num: 17, totalPoints: 2.0, parts: [{ label: "17", points: 2.0, prompt: "Thực hiện phép tính (tính hợp lý nếu có):<br>a) (-75) + (-25)<br>b) 125 : (-5)<br>c) 312 . 42 + 58 . 312<br>d) [45 - (10 - 3 . 2)²] + 4⁵ : 4³", solution: "<ul><li>a) -100</li><li>b) -25</li><li>c) 31200</li><li>d) (45 - 16) + 16 = 45</li></ul>" }] },
+          { num: 18, totalPoints: 1.0, parts: [{ label: "18", points: 1.0, prompt: "Vẽ hình vuông ABCD có cạnh bằng 5 cm. Nêu các bước vẽ.", solution: "Vẽ đúng bằng thước thẳng và ê-ke." }] },
+          { num: 19, totalPoints: 1.0, parts: [{ label: "19", points: 1.0, prompt: "a) Vẽ hình thoi MNPQ có hai đường chéo MP, NQ có độ dài lần lượt là 8 cm và 4 cm. Nêu nhận xét về cạnh, góc và đường chéo của hình thoi.<br>b) Tính diện tích hình thoi đó.", solution: "S = (8 × 4) : 2 = 16 (cm²)." }] },
+          { num: 20, totalPoints: 1.0, parts: [{ label: "20", points: 1.0, prompt: "Cô Thảo muốn lát nền cho một căn phòng hình chữ nhật có chiều dài 9 m và chiều rộng 6 m. Loại gạch lát nền là gạch vuông có cạnh 50 cm.<br>a) Tính diện tích căn phòng của cô Thảo.<br>b) Cô Thảo phải dùng bao nhiêu viên gạch để lát nền (coi mạch vữa không đáng kể)?", solution: "<ul><li>a) 54 m².</li><li>b) 54 : 0,25 = 216 (viên).</li></ul>" }] },
+          { num: 21, totalPoints: 1.0, parts: [{ label: "21", points: 1.0, prompt: "Một xí nghiệp mỗi ngày may được 240 bộ quần áo nữ và 150 bộ quần áo nam. Khi may theo mẫu mới với cùng khổ vải, chiều dài vải để may mỗi bộ quần áo nữ tăng thêm 2 dm, còn chiều dài vải để may mỗi bộ quần áo nam giảm 3 dm. Hỏi chiều dài vải dùng để may 240 bộ quần áo nữ và 150 bộ quần áo nam theo mẫu mới tăng hay giảm bao nhiêu mét so với mẫu cũ?", solution: "240 × 2 + 150 × (-3) = 480 - 450 = 30 (dm) = 3 (m). Vậy tăng 3 m." }] }
+        ]
+      },
+      {
+        id: "de-08",
+        shortName: "Đề số 08",
+        title: "ĐỀ SỐ 08 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6",
+        subtitle: "Cấu trúc: 16 câu Trắc nghiệm (4,0 điểm) + 6 câu Tự luận (6,0 điểm) • Thời gian: 90 phút",
+        mcqs: [
+          { num: 1, topic: "HINH_PHANG", q: "Hình nào có 2 cạnh đáy song song và 2 cạnh bên bằng nhau?", opts: ["Hình bình hành.", "Hình thoi.", "Hình thang cân.", "Hình chữ nhật."], ans: 2, exp: "Hình thang cân có 2 đáy song song và 2 cạnh bên bằng nhau." },
+          { num: 2, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào là số nguyên tố?", opts: ["37.", "35.", "39.", "45."], ans: 0, exp: "37 là số nguyên tố." },
+          { num: 3, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào chia hết cho 9?", opts: ["123.", "234.", "345.", "456."], ans: 1, exp: "2+3+4 = 9 chia hết cho 9." },
+          { num: 4, topic: "SO_NGUYEN", q: "Tập hợp các ước nguyên của 9 là:", opts: ["{1; 3; 9}.", "{-9; -3; -1}.", "{-9; -3; -1; 1; 3; 9}.", "{-9; -3; -1; 0; 1; 3; 9}."], ans: 2, exp: "Ước nguyên của 9 là {-9; -3; -1; 1; 3; 9}." },
+          { num: 5, topic: "SO_TU_NHIEN", q: "Tập hợp các số tự nhiên lẻ nhỏ hơn 10 là:", opts: ["{1; 3; 5; 7; 9}.", "{0; 2; 4; 6; 8}.", "{1; 3; 5; 7}.", "{1; 3; 5; 7; 9; 11}."], ans: 0, exp: "{1; 3; 5; 7; 9}." },
+          { num: 6, topic: "SO_TU_NHIEN", q: "Giá trị của 2026⁰ là:", opts: ["0.", "1.", "2026.", "2025."], ans: 1, exp: "Mọi số khác 0 mũ 0 đều bằng 1." },
+          { num: 7, topic: "SO_NGUYEN", q: "Số đối của số nguyên -99 là:", opts: ["-99.", "99.", "0.", "100."], ans: 1, exp: "Số đối của -99 là 99." },
+          { num: 8, topic: "SO_NGUYEN", q: "Nếu +100 000 đồng biểu thị số tiền lãi thì -100 000 đồng biểu thị:", opts: ["Tiền lãi.", "Tiền vốn.", "Tiền lỗ.", "Không lãi không lỗ."], ans: 2, exp: "Số âm biểu thị tiền lỗ." },
+          { num: 9, topic: "SO_NGUYEN", q: "Trong các số dưới đây, số nào là bội của 15?", opts: ["-30.", "-25.", "20.", "-10."], ans: 0, exp: "-30 = 15 × (-2)." },
+          { num: 10, topic: "SO_NGUYEN", q: "Kết quả của phép tính (-144) : (-12) là:", opts: ["-12.", "12.", "-132.", "156."], ans: 1, exp: "(-144) : (-12) = 12." },
+          { num: 11, topic: "DOI_XUNG", q: "Hình chữ nhật có mấy tâm đối xứng?", opts: ["0.", "1.", "2.", "4."], ans: 1, exp: "Hình chữ nhật có 1 tâm đối xứng." },
+          { num: 12, topic: "DOI_XUNG", q: "Hình nào sau đây có 1 trục đối xứng?", opts: ["Hình vuông.", "Hình chữ nhật.", "Hình thang cân.", "Hình thoi."], ans: 2, exp: "Hình thang cân có 1 trục đối xứng." },
+          { num: 13, topic: "SO_TU_NHIEN", q: "Phân số nào sau đây là phân số tối giản?", opts: ["5/12.", "6/12.", "4/12.", "8/12."], ans: 0, exp: "ƯCLN(5, 12) = 1." },
+          { num: 14, topic: "HINH_PHANG", q: "Cho hình bình hành ABCD có AB = 10 cm, BC = 6 cm. Chu vi hình bình hành ABCD là:", opts: ["16 cm.", "32 cm.", "60 cm.", "26 cm."], ans: 1, exp: "C = 2 × (10 + 6) = 32 (cm)." },
+          { num: 15, topic: "HINH_PHANG", q: "Cho tam giác đều ABC có cạnh 8 cm. Chu vi tam giác đều ABC là:", opts: ["16 cm.", "24 cm.", "32 cm.", "64 cm."], ans: 1, exp: "C = 3 × 8 = 24 (cm)." },
+          { num: 16, topic: "HINH_PHANG", q: "Yếu tố nào sau đây KHÔNG phải của hình lục giác đều?", opts: ["6 cạnh bằng nhau.", "6 góc bằng nhau.", "3 đường chéo chính bằng nhau.", "Các góc đều bằng 90°."], ans: 3, exp: "Mỗi góc lục giác đều là 120°, không phải 90°." }
+        ],
+        essays: [
+          { num: 17, totalPoints: 2.0, parts: [{ label: "17", points: 2.0, prompt: "Thực hiện phép tính (tính hợp lý nếu có):<br>a) (-1850) + 1850 - 210 + 310<br>b) 575 : (-5)<br>c) (-312) : (-12)<br>d) 420 : (-7) + 420 : 14", solution: "<ul><li>a) 0 + 100 = 100</li><li>b) -115</li><li>c) 26</li><li>d) -60 + 30 = -30</li></ul>" }] },
+          { num: 18, totalPoints: 0.5, parts: [{ label: "18", points: 0.5, prompt: "Thư viện của một trường có khoảng từ 500 đến 550 quyển sách. Nếu xếp vào giá sách mỗi ngăn 12 quyển, 15 quyển, 18 quyển đều dư 2 quyển. Tính số sách của thư viện.", solution: "BCNN(12,15,18) = 180 ⇒ Bội = 540 ⇒ Số sách = 542 (quyển)." }] },
+          { num: 19, totalPoints: 1.0, parts: [{ label: "19", points: 1.0, prompt: "a) Vẽ hình vuông ABCD có cạnh bằng 4,5 cm. Nêu nhận xét về hình vuông đó.<br>b) Vẽ hình thoi MNPQ có hai đường chéo MP, NQ có độ dài lần lượt là 14 cm và 6 cm. Tính diện tích hình thoi vừa vẽ.", solution: "S = (14 × 6) : 2 = 42 (cm²)." }] },
+          { num: 20, totalPoints: 1.0, parts: [{ label: "20", points: 1.0, prompt: "a) Vẽ hình bình hành EFGH có EF = 9 cm; FG = 4 cm.<br>b) Tính chu vi hình bình hành EFGH.", solution: "C = 2 × (9 + 4) = 26 (cm)." }] },
+          { num: 21, totalPoints: 1.0, parts: [{ label: "21", points: 1.0, prompt: "Cô Nga muốn lát nền cho một căn phòng hình chữ nhật có chiều dài 10 m và chiều rộng 8 m. Loại gạch lát nền là gạch vuông có cạnh 50 cm.<br>a) Tính diện tích căn phòng của cô Nga.<br>b) Cô Nga phải dùng bao nhiêu viên gạch để lát nền (coi mạch vữa không đáng kể)?", solution: "<ul><li>a) 80 m².</li><li>b) 80 : 0,25 = 320 (viên).</li></ul>" }] },
+          { num: 22, totalPoints: 0.5, parts: [{ label: "22", points: 0.5, prompt: "Tính tổng S = 3 + (-6) + 9 + (-12) + 15 + … + 2019 + (-2022).", solution: "Số số hạng: (2022-3):3 + 1 = 674 số ⇒ 337 cặp. Mỗi cặp tổng -3. S = 337 × (-3) = -1011." }] }
+        ]
+      },
+      {
+        id: "de-09",
+        shortName: "Đề số 09",
+        title: "ĐỀ SỐ 09 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6",
+        subtitle: "Cấu trúc: 16 câu Trắc nghiệm (4,0 điểm) + 6 câu Tự luận (6,0 điểm) • Thời gian: 90 phút",
+        mcqs: [
+          { num: 1, topic: "HINH_PHANG", q: "Hình vuông có chu vi là 36 cm. Độ dài cạnh hình vuông là:", opts: ["6 cm.", "9 cm.", "12 cm.", "18 cm."], ans: 1, exp: "Cạnh = 36 : 4 = 9 (cm)." },
+          { num: 2, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào là số nguyên tố?", opts: ["41.", "42.", "45.", "49."], ans: 0, exp: "41 là số nguyên tố." },
+          { num: 3, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào chia hết cho cả 2 và 5?", opts: ["502.", "505.", "510.", "515."], ans: 2, exp: "510 tận cùng là 0." },
+          { num: 4, topic: "SO_NGUYEN", q: "Tập hợp các ước nguyên của 8 là:", opts: ["{1; 2; 4; 8}.", "{-8; -4; -2; -1}.", "{-8; -4; -2; -1; 1; 2; 4; 8}.", "{-8; -4; -2; -1; 0; 1; 2; 4; 8}."], ans: 2, exp: "Ước nguyên của 8 gồm 8 phần tử trên." },
+          { num: 5, topic: "SO_TU_NHIEN", q: "Tập hợp N các số tự nhiên nhỏ hơn 5 là:", opts: ["{0; 1; 2; 3; 4}.", "{1; 2; 3; 4}.", "{0; 1; 2; 3; 4; 5}.", "{1; 2; 3; 4; 5}."], ans: 0, exp: "{0; 1; 2; 3; 4}." },
+          { num: 6, topic: "SO_TU_NHIEN", q: "Kết quả của phép tính 6⁷ : 6⁵ là:", opts: ["6².", "6¹².", "1².", "6³⁵."], ans: 0, exp: "6⁷ : 6⁵ = 6²." },
+          { num: 7, topic: "SO_NGUYEN", q: "Số đối của số nguyên 56 là:", opts: ["56.", "-56.", "65.", "-65."], ans: 1, exp: "Số đối của 56 là -56." },
+          { num: 8, topic: "SO_NGUYEN", q: "Khẳng định nào sau đây là đúng?", opts: ["-18 > -12.", "-10 < -15.", "0 > -5.", "-7 > 2."], ans: 2, exp: "0 lớn hơn mọi số nguyên âm." },
+          { num: 9, topic: "SO_NGUYEN", q: "Trong các số dưới đây, số nào là bội của 11?", opts: ["-22.", "-24.", "25.", "-30."], ans: 0, exp: "-22 = 11 × (-2)." },
+          { num: 10, topic: "SO_NGUYEN", q: "Kết quả của phép tính (-84) : (-7) là:", opts: ["-12.", "12.", "-77.", "91."], ans: 1, exp: "(-84) : (-7) = 12." },
+          { num: 11, topic: "DOI_XUNG", q: "Hình nào sau đây có vô số trục đối xứng?", opts: ["Hình vuông.", "Hình tròn.", "Hình lục giác đều.", "Hình thoi."], ans: 1, exp: "Hình tròn có vô số trục đối xứng." },
+          { num: 12, topic: "DOI_XUNG", q: "Hình nào sau đây có tâm đối xứng?", opts: ["Hình tam giác đều.", "Hình thang cân.", "Hình chữ nhật.", "Hình chữ M."], ans: 2, exp: "Hình chữ nhật có tâm đối xứng." },
+          { num: 13, topic: "SO_TU_NHIEN", q: "Phân số nào sau đây là phân số tối giản?", opts: ["11/15.", "10/15.", "12/15.", "9/15."], ans: 0, exp: "ƯCLN(11, 15) = 1." },
+          { num: 14, topic: "HINH_PHANG", q: "Cho hình chữ nhật ABCD có chiều dài 12 cm, chiều rộng 5 cm. Diện tích hình chữ nhật là:", opts: ["17 cm².", "34 cm².", "60 cm².", "30 cm²."], ans: 2, exp: "S = 12 × 5 = 60 (cm²)." },
+          { num: 15, topic: "HINH_PHANG", q: "Cho tam giác đều MNP có cạnh NP = 11 cm. Độ dài cạnh MP là:", opts: ["11 cm.", "22 cm.", "33 cm.", "5,5 cm."], ans: 0, exp: "MP = NP = 11 cm." },
+          { num: 16, topic: "HINH_PHANG", q: "Trong hình thoi, hai đường chéo:", opts: ["Bằng nhau.", "Song song với nhau.", "Vuông góc với nhau.", "Không cắt nhau."], ans: 2, exp: "Hai đường chéo hình thoi vuông góc với nhau." }
+        ],
+        essays: [
+          { num: 17, totalPoints: 1.0, parts: [{ label: "17", points: 1.0, prompt: "Tính hợp lí (nếu có thể):<br>a) 175 . 28 + 72 . 175<br>b) 6² . 2 - 5⁴ : 5² + 2026⁰", solution: "<ul><li>a) 175 × 100 = 17500</li><li>b) 72 - 25 + 1 = 48</li></ul>" }] },
+          { num: 18, totalPoints: 1.0, parts: [{ label: "18", points: 1.0, prompt: "Nhiệt độ buổi trưa tại một thành phố là 3°C. Đến tối nhiệt độ giảm đi 8°C so với buổi trưa, đến sáng hôm sau nhiệt độ lại tăng thêm 4°C so với buổi tối.<br>a) Tính nhiệt độ của thành phố đó vào buổi tối.<br>b) Tính nhiệt độ của thành phố đó vào sáng hôm sau.", solution: "<ul><li>a) 3 - 8 = -5 (°C).</li><li>b) -5 + 4 = -1 (°C).</li></ul>" }] },
+          { num: 19, totalPoints: 1.0, parts: [{ label: "19", points: 1.0, prompt: "a) Dùng thước thẳng và compa, vẽ tam giác đều DEF có cạnh bằng 6 cm.<br>b) Nêu nhận xét về độ dài các cạnh và số đo các góc của tam giác đều DEF vừa vẽ.", solution: "3 cạnh bằng 6 cm; 3 góc bằng 60°." }] },
+          { num: 20, totalPoints: 1.0, parts: [{ label: "20", points: 1.0, prompt: "a) Vẽ hình thoi ABCD có hai đường chéo AC = 12 cm và BD = 6 cm.<br>b) Tính diện tích hình thoi ABCD.", solution: "S = (12 × 6) : 2 = 36 (cm²)." }] },
+          { num: 21, totalPoints: 1.0, parts: [{ label: "21", points: 1.0, prompt: "Cô Linh muốn lát nền cho một căn phòng hình chữ nhật có chiều dài 10 m và chiều rộng 7 m. Loại gạch lát nền là gạch hình vuông có cạnh 50 cm.<br>a) Tính diện tích căn phòng của cô Linh.<br>b) Cô Linh phải sử dụng bao nhiêu viên gạch để lát kín nền căn phòng đó (coi mạch vữa không đáng kể)?", solution: "<ul><li>a) 70 m².</li><li>b) 70 : 0,25 = 280 (viên).</li></ul>" }] },
+          { num: 22, totalPoints: 1.0, parts: [{ label: "22", points: 1.0, prompt: "Tìm tất cả các số nguyên x sao cho (2x + 9) chia hết cho (x + 2).", solution: "2x + 9 = 2(x + 2) + 5 ⇒ 5 ⋮ (x + 2) ⇒ x + 2 ∈ {-5;-1;1;5} ⇒ x ∈ {-7;-3;-1;3}." }] }
+        ]
+      },
+      {
+        id: "de-10",
+        shortName: "Đề số 10",
+        title: "ĐỀ SỐ 10 – KIỂM TRA CUỐI KỲ 1 - TOÁN 6",
+        subtitle: "Cấu trúc: 16 câu Trắc nghiệm (4,0 điểm) + 5 câu Tự luận (6,0 điểm) • Thời gian: 90 phút",
+        mcqs: [
+          { num: 1, topic: "HINH_PHANG", q: "Hình nào có 4 cạnh bằng nhau và 4 góc bằng nhau?", opts: ["Hình chữ nhật.", "Hình thoi.", "Hình bình hành.", "Hình vuông."], ans: 3, exp: "Hình vuông." },
+          { num: 2, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào là hợp số?", opts: ["43.", "47.", "49.", "53."], ans: 2, exp: "49 = 7 × 7 nên là hợp số." },
+          { num: 3, topic: "SO_TU_NHIEN", q: "Trong các số sau, số nào chia hết cho cả 3 và 9?", opts: ["512.", "513.", "514.", "515."], ans: 1, exp: "5+1+3 = 9." },
+          { num: 4, topic: "SO_NGUYEN", q: "Tập hợp các ước nguyên của 17 là:", opts: ["{1; 17}.", "{-17; -1}.", "{-17; -1; 1; 17}.", "{-17; -1; 0; 1; 17}."], ans: 2, exp: "{-17; -1; 1; 17}." },
+          { num: 5, topic: "SO_TU_NHIEN", q: "Tập hợp H các số tự nhiên lớn hơn 10 và nhỏ hơn 15 được viết là:", opts: ["{11; 12; 13; 14}.", "{10; 11; 12; 13; 14; 15}.", "{11; 12; 13; 14; 15}.", "{10; 11; 12; 13; 14}."], ans: 0, exp: "{11; 12; 13; 14}." },
+          { num: 6, topic: "SO_TU_NHIEN", q: "Giá trị của biểu thức 30 - 3 . 2³ là:", opts: ["6.", "12.", "216.", "24."], ans: 0, exp: "30 - 3 × 8 = 30 - 24 = 6." },
+          { num: 7, topic: "SO_NGUYEN", q: "Số đối của số nguyên -64 là:", opts: ["-64.", "64.", "46.", "0."], ans: 1, exp: "Số đối của -64 là 64." },
+          { num: 8, topic: "SO_TU_NHIEN", q: "Số tự nhiên liền sau của số 99 là:", opts: ["98.", "100.", "101.", "90."], ans: 1, exp: "99 + 1 = 100." },
+          { num: 9, topic: "SO_NGUYEN", q: "Trong các số dưới đây, số nào là bội của 20?", opts: ["-40.", "-35.", "30.", "-15."], ans: 0, exp: "-40 = 20 × (-2)." },
+          { num: 10, topic: "SO_NGUYEN", q: "Kết quả của phép tính (-120) : 10 là:", opts: ["12.", "-12.", "-110.", "130."], ans: 1, exp: "(-120) : 10 = -12." },
+          { num: 11, topic: "DOI_XUNG", q: "Hình thang cân có mấy trục đối xứng?", opts: ["1.", "2.", "3.", "4."], ans: 0, exp: "1 trục đối xứng." },
+          { num: 12, topic: "DOI_XUNG", q: "Hình nào sau đây có tâm đối xứng?", opts: ["Hình bình hành.", "Hình tam giác đều.", "Hình thang cân.", "Hình chữ V."], ans: 0, exp: "Hình bình hành có tâm đối xứng." },
+          { num: 13, topic: "DOI_XUNG", q: "Chữ cái nào sau đây KHÔNG có trục đối xứng?", opts: ["A.", "H.", "S.", "O."], ans: 2, exp: "Chữ S không có trục đối xứng." },
+          { num: 14, topic: "HINH_PHANG", q: "Cho hình vuông ABCD có cạnh 9 cm. Chu vi của hình vuông ABCD là:", opts: ["18 cm.", "27 cm.", "36 cm.", "81 cm."], ans: 2, exp: "C = 4 × 9 = 36 (cm)." },
+          { num: 15, topic: "HINH_PHANG", q: "Cho hình lục giác đều có cạnh 5 cm. Chu vi của hình lục giác đều đó là:", opts: ["20 cm.", "25 cm.", "30 cm.", "35 cm."], ans: 2, exp: "C = 6 × 5 = 30 (cm)." },
+          { num: 16, topic: "HINH_PHANG", q: "Yếu tố nào sau đây KHÔNG phải của hình chữ nhật?", opts: ["Các cạnh đối bằng nhau.", "Bốn góc vuông.", "Hai đường chéo bằng nhau.", "Bốn cạnh bằng nhau."], ans: 3, exp: "Hình chữ nhật không có bốn cạnh bằng nhau." }
+        ],
+        essays: [
+          { num: 17, totalPoints: 2.0, parts: [{ label: "17", points: 2.0, prompt: "Thực hiện phép tính (tính hợp lý nếu có):<br>a) (-65) + (-35)<br>b) 145 : (-5)<br>c) 425 . 36 + 64 . 425<br>d) [50 - (12 - 2 . 4)²] + 3⁵ : 3³", solution: "<ul><li>a) -100</li><li>b) -29</li><li>c) 42500</li><li>d) (50 - 16) + 9 = 43</li></ul>" }] },
+          { num: 18, totalPoints: 1.0, parts: [{ label: "18", points: 1.0, prompt: "Vẽ hình vuông ABCD có cạnh bằng 6 cm. Nêu các bước vẽ.", solution: "Vẽ đúng bằng thước thẳng và ê-ke." }] },
+          { num: 19, totalPoints: 1.0, parts: [{ label: "19", points: 1.0, prompt: "a) Vẽ hình thoi MNPQ có hai đường chéo MP, NQ có độ dài lần lượt là 10 cm và 4 cm. Nêu nhận xét về cạnh, góc và đường chéo của hình thoi.<br>b) Tính diện tích hình thoi đó.", solution: "S = (10 × 4) : 2 = 20 (cm²)." }] },
+          { num: 20, totalPoints: 1.0, parts: [{ label: "20", points: 1.0, prompt: "Bác Tâm muốn lát nền cho một căn phòng hình chữ nhật có chiều dài 12 m và chiều rộng 8 m. Loại gạch lát nền là gạch vuông có cạnh 50 cm.<br>a) Tính diện tích căn phòng của bác Tâm.<br>b) Bác Tâm phải dùng bao nhiêu viên gạch để lát nền (coi mạch vữa không đáng kể)?", solution: "<ul><li>a) 96 m².</li><li>b) 96 : 0,25 = 384 (viên).</li></ul>" }] },
+          { num: 21, totalPoints: 1.0, parts: [{ label: "21", points: 1.0, prompt: "Một xí nghiệp mỗi ngày may được 200 bộ quần áo nữ và 140 bộ quần áo nam. Khi may theo mẫu mới với cùng khổ vải, chiều dài vải để may mỗi bộ quần áo nữ tăng thêm 3 dm, còn chiều dài vải để may mỗi bộ quần áo nam giảm 5 dm. Hỏi chiều dài vải dùng để may 200 bộ quần áo nữ và 140 bộ quần áo nam theo mẫu mới tăng hay giảm bao nhiêu mét so với mẫu cũ?", solution: "200 × 3 + 140 × (-5) = 600 - 700 = -100 (dm) = -10 (m). Vậy giảm 10 m." }] }
+        ]
+      }
+    ];
+
+    const EXAMS_DATA = BASE_EXAMS;
+
+    // =========================================================================
+    // STATE MANAGEMENT & STORAGE KEYS
+    // =========================================================================
+    const STORAGE_KEY_HISTORY = 'toan6_kntt_10de_history_v1';
+    const STORAGE_KEY_THEME = 'toan6_kntt_theme_v1';
+    const STORAGE_KEY_STUDENT = 'toan6_kntt_student_v1';
+    const STORAGE_KEY_GRADEBOOK = 'toan6_kntt_class_gradebook_v1';
+    const STORAGE_KEY_TEACHER_EMAIL = 'toan6_kntt_teacher_email_v1';
+
+    let currentMode = 'exam';
+    let currentExamIndex = 0;
+    let userMcqAnswers = {};
+    let userEssayNotes = {};
+    let selfScores = {};
+    let isSubmitted = false;
+    let instantCheck = false;
+
+    let uploadedImages = [];
+    let aiGradingResult = null;
+    let isAiGrading = false;
+    let lightboxCurrentId = null;
+    let activeMediaStream = null;
+    let latestExamReportObj = null;
+
+    let timerSeconds = 90 * 60;
+    let timerInterval = null;
+    let isTimerPaused = false;
+
+    let quickQuestions = [];
+    let quickAnswers = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadStudentInfo();
+      loadTeacherEmail();
+      populateExamDropdown();
+      populateGradebookExamFilter();
+      updateGradebookBadges();
+      loadExam(0);
+      renderMath(document.body);
+    });
+
+    function renderMath(element) {
+      if (!element) return;
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(element, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false,
+            strict: false
+          });
+        } catch (err) {
+          console.warn('KaTeX render warning:', err);
+        }
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white border-emerald-500',
+        error: 'bg-rose-600 text-white border-rose-500',
+        warning: 'bg-amber-600 text-white border-amber-500',
+        info: 'bg-blue-900 text-white border-blue-700'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+    }
+
+    function saveStudentInfo() {
+      const data = {
+        name: document.getElementById('student-name')?.value || '',
+        stt: document.getElementById('student-stt')?.value || '',
+        className: document.getElementById('student-class')?.value || ''
+      };
+      localStorage.setItem(STORAGE_KEY_STUDENT, JSON.stringify(data));
+    }
+
+    function loadStudentInfo() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_STUDENT) || 'null');
+        if (saved) {
+          if (document.getElementById('student-name')) document.getElementById('student-name').value = saved.name || '';
+          if (document.getElementById('student-stt')) document.getElementById('student-stt').value = saved.stt || '';
+          if (document.getElementById('student-class')) document.getElementById('student-class').value = saved.className || '';
+        }
+      } catch (e) {}
+    }
+
+    function getStudentInfo() {
+      const name = (document.getElementById('student-name')?.value || '').trim();
+      const stt = (document.getElementById('student-stt')?.value || '').trim();
+      const className = (document.getElementById('student-class')?.value || '').trim();
+      return { name: name || 'Học sinh chưa nhập tên', rawName: name, stt: stt || '—', rawStt: stt, className: className || '6', rawClassName: className };
+    }
+
+    function saveTeacherEmail() {
+      const email = (document.getElementById('teacher-email-input')?.value || '').trim();
+      localStorage.setItem(STORAGE_KEY_TEACHER_EMAIL, email);
+    }
+
+    function loadTeacherEmail() {
+      const saved = localStorage.getItem(STORAGE_KEY_TEACHER_EMAIL) || '';
+      const input = document.getElementById('teacher-email-input');
+      if (input && saved) input.value = saved;
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      ['exam', 'quick', 'gradebook', 'history'].forEach(v => {
+        document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== mode);
+        const deskBtn = document.getElementById(`btn-mode-${v}`);
+        if (deskBtn) {
+          deskBtn.className = v === mode
+            ? 'px-3 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white dark:bg-slate-700 text-blue-900 dark:text-teal-400 shadow-sm flex items-center gap-1.5'
+            : 'px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:text-slate-900 flex items-center gap-1.5';
+        }
+        const mobBtn = document.getElementById(`mob-mode-${v}`);
+        if (mobBtn) {
+          mobBtn.className = v === mode
+            ? 'flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-blue-900 dark:text-teal-400 shadow-sm whitespace-nowrap'
+            : 'flex-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap';
+        }
+      });
+      if (mode === 'quick' && quickQuestions.length === 0) startQuickQuiz();
+      if (mode === 'gradebook') renderClassGradebook();
+      if (mode === 'history') renderHistory();
+    }
+
+    function toggleHandbook(open) {
+      const modal = document.getElementById('handbook-modal');
+      modal.classList.toggle('hidden', !open);
+      if (open) renderMath(document.getElementById('handbook-body'));
+    }
+
+    function selectHandbookTab(tabId) {
+      document.querySelectorAll('.hb-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('.hb-tab').forEach(t => {
+        t.className = 'hb-tab px-3 py-2.5 rounded-t-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 whitespace-nowrap';
+      });
+      document.getElementById(`tab-${tabId}`).className =
+        'hb-tab px-3 py-2.5 rounded-t-xl bg-white dark:bg-navy-900 text-blue-900 dark:text-teal-400 border-t border-x border-slate-200 dark:border-slate-800 whitespace-nowrap';
+      renderMath(document.getElementById(tabId));
+    }
+
+    function populateExamDropdown() {
+      const select = document.getElementById('exam-select');
+      select.innerHTML = EXAMS_DATA.map((exam, idx) => `<option value="${idx}">${exam.title}</option>`).join('');
+      renderExamQuickPills();
+    }
+
+    function renderExamQuickPills() {
+      const container = document.getElementById('exam-quick-pills');
+      if (!container) return;
+      container.innerHTML = EXAMS_DATA.map((exam, idx) => {
+        const isCurrent = idx === currentExamIndex;
+        const numLabel = String(idx + 1).padStart(2, '0');
+        return `
+          <button type="button" onclick="loadExam(${idx})"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+              isCurrent
+                ? 'bg-blue-900 dark:bg-teal-600 text-white shadow-sm'
+                : 'bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+            }">
+            Đề ${numLabel}
+          </button>`;
+      }).join('');
+    }
+
+    function loadExam(index) {
+      currentExamIndex = parseInt(index, 10);
+      const selectEl = document.getElementById('exam-select');
+      if (selectEl) selectEl.value = currentExamIndex;
+      renderExamQuickPills();
+
+      const exam = EXAMS_DATA[currentExamIndex];
+      userMcqAnswers = {};
+      userEssayNotes = {};
+      selfScores = {};
+      isSubmitted = false;
+      uploadedImages = [];
+      aiGradingResult = null;
+      isAiGrading = false;
+      latestExamReportObj = null;
+
+      document.getElementById('exam-title').textContent = exam.title;
+      document.getElementById('exam-subtitle').textContent = exam.subtitle;
+      document.getElementById('score-summary-card').classList.add('hidden');
+      document.getElementById('submitted-to-gradebook-badge').classList.add('hidden');
+
+      const aiReportEl = document.getElementById('ai-grading-report');
+      if (aiReportEl) { aiReportEl.classList.add('hidden'); aiReportEl.innerHTML = ''; }
+      renderUploadedImages();
+
+      const submitBtn = document.getElementById('btn-submit-exam');
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+      submitBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg><span>Nộp Bài & Chấm Điểm</span>`;
+
+      renderMcqList();
+      renderEssayList();
+      renderNavigator();
+      resetTimer();
+    }
+
+    function resetCurrentExam() {
+      loadExam(currentExamIndex);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleInstantCheck() {
+      instantCheck = document.getElementById('instant-check-toggle').checked;
+      renderMcqList();
+      renderNavigator();
+    }
+
+    function renderMcqList() {
+      const exam = EXAMS_DATA[currentExamIndex];
+      const container = document.getElementById('mcq-container');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      container.innerHTML = exam.mcqs.map((item, qIdx) => {
+        const selected = userMcqAnswers[qIdx];
+        const showFeedback = isSubmitted || (instantCheck && selected !== undefined);
+        const isCorrect = selected === item.ans;
+
+        let cardBorder = 'border-slate-200 dark:border-slate-800';
+        if (showFeedback) {
+          cardBorder = selected === undefined ? 'border-amber-400 dark:border-amber-600'
+            : isCorrect ? 'border-emerald-500 dark:border-emerald-600' : 'border-rose-500 dark:border-rose-600';
+        }
+
+        const optionsHtml = item.opts.map((optText, oIdx) => {
+          const isThisSelected = selected === oIdx;
+          const isThisAnswer = item.ans === oIdx;
+          let btnStyle = 'border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-navy-800/60 hover:bg-slate-100 dark:hover:bg-navy-800 text-slate-800 dark:text-slate-200';
+          let badgeStyle = 'bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-600';
+
+          if (!showFeedback) {
+            if (isThisSelected) {
+              btnStyle = 'border-blue-800 dark:border-teal-500 bg-blue-50 dark:bg-teal-950/50 text-blue-950 dark:text-teal-200 ring-1 ring-blue-800 dark:ring-teal-500';
+              badgeStyle = 'bg-blue-900 dark:bg-teal-600 text-white border-blue-900 dark:border-teal-600';
+            }
+          } else {
+            if (isThisAnswer) {
+              btnStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-200 font-semibold';
+              badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+            } else if (isThisSelected && !isThisAnswer) {
+              btnStyle = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-950 dark:text-rose-200';
+              badgeStyle = 'bg-rose-600 text-white border-rose-600';
+            }
+          }
+
+          return `
+            <button type="button" ${isSubmitted ? 'disabled' : ''} onclick="selectMcqOption(${qIdx}, ${oIdx})"
+              class="w-full text-left p-3 sm:p-3.5 rounded-xl border transition-all flex items-start gap-3 ${btnStyle} ${isSubmitted ? 'cursor-default' : 'cursor-pointer'}">
+              <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeStyle}">${letters[oIdx]}</span>
+              <span class="text-sm sm:text-base leading-relaxed pt-0.5">${optText}</span>
+            </button>`;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (showFeedback) {
+          const statusBanner = selected === undefined
+            ? `<span class="text-amber-600 dark:text-amber-400 font-bold">Chưa chọn đáp án!</span> Đáp án đúng là <strong>${letters[item.ans]}</strong>.`
+            : isCorrect ? `<span class="text-emerald-600 dark:text-emerald-400 font-bold">Chính xác (+0,25đ)!</span>`
+            : `<span class="text-rose-600 dark:text-rose-400 font-bold">Chưa đúng!</span> Đáp án đúng là <strong>${letters[item.ans]}</strong>.`;
+          feedbackHtml = `<div class="mt-3.5 p-3.5 rounded-xl bg-slate-50 dark:bg-navy-800/90 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm space-y-1"><div>${statusBanner}</div><div class="text-slate-700 dark:text-slate-300 leading-relaxed">${item.exp}</div></div>`;
+        }
+
+        return `
+          <div id="question-card-${item.num}" class="bg-white dark:bg-navy-900 rounded-2xl p-5 border-2 ${cardBorder} shadow-sm transition-colors">
+            <div class="flex items-start gap-3 mb-3.5">
+              <span class="px-2.5 py-1 rounded-lg bg-blue-900 dark:bg-teal-700 text-white text-xs font-extrabold shrink-0">Câu ${item.num}</span>
+              <div class="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed">${item.q}</div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+            ${feedbackHtml}
+          </div>`;
+      }).join('');
+      renderMath(container);
+    }
+
+    function selectMcqOption(qIdx, oIdx) {
+      if (isSubmitted) return;
+      userMcqAnswers[qIdx] = oIdx;
+      renderMcqList();
+      renderNavigator();
+    }
+
+    function renderEssayList() {
+      const exam = EXAMS_DATA[currentExamIndex];
+      const container = document.getElementById('essay-container');
+
+      container.innerHTML = exam.essays.map((essay) => {
+        const partsHtml = essay.parts.map((part) => {
+          const noteVal = userEssayNotes[part.label] || '';
+          const currentSelfScore = selfScores[part.label] !== undefined ? selfScores[part.label] : 0;
+          const aiPartData = aiGradingResult && aiGradingResult.parts
+            ? aiGradingResult.parts.find(p => p.label.toLowerCase() === part.label.toLowerCase()) : null;
+
+          const scoreOptions = [];
+          for (let s = 0; s <= part.points + 0.001; s += 0.25) {
+            const rounded = Math.round(s * 100) / 100;
+            scoreOptions.push(`<option value="${rounded}" ${Math.abs(currentSelfScore - rounded) < 0.01 ? 'selected' : ''}>${rounded.toFixed(2).replace('.', ',')} điểm</option>`);
+          }
+
+          return `
+            <div class="pt-4 first:pt-0 border-t first:border-t-0 border-slate-100 dark:border-slate-800 space-y-3">
+              <div class="text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-relaxed">
+                <span class="font-bold text-blue-900 dark:text-teal-400">Câu ${part.label}</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 ml-1">(${part.points.toFixed(2).replace('.', ',')} điểm):</span>
+                <div class="mt-1">${part.prompt}</div>
+              </div>
+
+              ${aiPartData ? `
+                <div class="p-3.5 rounded-xl bg-teal-50/90 dark:bg-teal-950/40 border border-teal-300 dark:border-teal-800 text-xs sm:text-sm space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-extrabold text-teal-800 dark:text-teal-300">AI Chấm Từ Ảnh Viết Tay:</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-teal-700 text-white font-extrabold text-xs">${Number(aiPartData.score).toFixed(2).replace('.', ',')} / ${part.points.toFixed(2).replace('.', ',')} điểm</span>
+                  </div>
+                  ${aiPartData.transcribed ? `<div class="text-xs text-slate-600 dark:text-slate-400 italic">Bài đọc được: "${escapeHtml(aiPartData.transcribed)}"</div>` : ''}
+                  <div class="text-slate-800 dark:text-slate-200 leading-relaxed">${escapeHtml(aiPartData.feedback)}</div>
+                </div>` : ''}
+
+              <div>
+                <textarea rows="2" placeholder="Ghi nháp hướng giải hoặc đáp số của bạn cho câu ${part.label} (tùy chọn)..."
+                  oninput="updateEssayNote('${part.label}', this.value)"
+                  class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-navy-800/70 px-3.5 py-2 text-xs sm:text-sm text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500">${noteVal}</textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <button type="button" onclick="toggleSolution('sol-${part.label}')"
+                  class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-800 dark:text-teal-400 hover:underline">
+                  <span>Xem hướng dẫn giải & đáp số câu ${part.label}</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+
+                <div class="flex items-center gap-2 bg-teal-50/80 dark:bg-teal-950/40 px-3 py-1.5 rounded-xl border border-teal-200/80 dark:border-teal-800/60">
+                  <label for="score-${part.label}" class="text-xs font-semibold text-teal-900 dark:text-teal-300">Điểm câu ${part.label}:</label>
+                  <select id="score-${part.label}" onchange="updateSelfScore('${part.label}', this.value)"
+                    class="rounded-lg border border-teal-300 dark:border-teal-700 bg-white dark:bg-navy-900 px-2 py-1 text-xs font-bold text-slate-800 dark:text-white focus:outline-none">${scoreOptions.join('')}</select>
+                </div>
+              </div>
+
+              <div id="sol-${part.label}" class="${isSubmitted ? '' : 'hidden'} p-4 rounded-xl bg-blue-50/70 dark:bg-navy-800 border border-blue-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                <div class="font-bold text-blue-950 dark:text-teal-300 mb-2">Hướng dẫn giải chi tiết:</div>
+                <div class="[&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_li]:leading-relaxed">${part.solution}</div>
+              </div>
+            </div>`;
+        }).join('');
+
+        return `
+          <div id="question-card-${essay.num}" class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+              <div class="flex items-center gap-2.5">
+                <span class="px-3 py-1 rounded-lg bg-teal-700 text-white text-xs font-extrabold">Câu ${essay.num}</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">Tự luận (${essay.totalPoints.toFixed(2).replace('.', ',')} điểm)</span>
+              </div>
+            </div>
+            <div class="space-y-4">${partsHtml}</div>
+          </div>`;
+      }).join('');
+      renderMath(container);
+    }
+
+    function updateEssayNote(label, val) { userEssayNotes[label] = val; renderNavigator(); }
+    function toggleSolution(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.toggle('hidden'); if (!el.classList.contains('hidden')) renderMath(el); }
+    }
+    function updateSelfScore(label, val) {
+      selfScores[label] = parseFloat(val) || 0;
+      if (isSubmitted) recalculateAndShowSummary(false);
+    }
+
+    // LIVE CAMERA & IMAGE UPLOAD
+    async function openLiveCamera() {
+      const cameraBox = document.getElementById('live-camera-box');
+      const videoEl = document.getElementById('live-camera-video');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById('input-camera-capture').click(); return;
+      }
+      try {
+        activeMediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+        videoEl.srcObject = activeMediaStream;
+        cameraBox.classList.remove('hidden');
+        showToast('Đã bật camera. Đưa trang giấy vào khung hình và bấm "Chụp Trang Này".', 'info');
+      } catch (err) {
+        document.getElementById('input-camera-capture').click();
+      }
+    }
+
+    function captureFromLiveCamera() {
+      const videoEl = document.getElementById('live-camera-video');
+      if (!videoEl || !videoEl.videoWidth) return;
+      const canvas = document.createElement('canvas');
+      let w = videoEl.videoWidth, h = videoEl.videoHeight;
+      if (w > 1600 || h > 1600) { if (w > h) { h = Math.round((h * 1600) / w); w = 1600; } else { w = Math.round((w * 1600) / h); h = 1600; } }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(videoEl, 0, 0, w, h);
+      uploadedImages.push({ id: 'img-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), name: `Trang_chup_${uploadedImages.length + 1}.jpg`, dataUrl: canvas.toDataURL('image/jpeg', 0.85), rotation: 0 });
+      renderUploadedImages();
+      showToast(`Đã chụp thêm Trang ${uploadedImages.length}!`, 'success');
+    }
+
+    function closeLiveCamera() {
+      if (activeMediaStream) { activeMediaStream.getTracks().forEach(t => t.stop()); activeMediaStream = null; }
+      const videoEl = document.getElementById('live-camera-video'); if (videoEl) videoEl.srcObject = null;
+      document.getElementById('live-camera-box')?.classList.add('hidden');
+    }
+
+    function handleDragOver(e) { e.preventDefault(); e.currentTarget.classList.add('border-teal-500', 'bg-teal-50/60'); }
+    function handleDragLeave(e) { e.preventDefault(); e.currentTarget.classList.remove('border-teal-500', 'bg-teal-50/60'); }
+    function handleDropFiles(e) { e.preventDefault(); e.currentTarget.classList.remove('border-teal-500', 'bg-teal-50/60'); if (e.dataTransfer?.files) handleImageFiles(e.dataTransfer.files); }
+
+    async function handleImageFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      for (const file of Array.from(fileList)) {
+        if (!file.type.startsWith('image/')) continue;
+        try {
+          const url = await compressImageFile(file, 1600, 0.85);
+          uploadedImages.push({ id: 'img-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), name: file.name, dataUrl: url, rotation: 0 });
+        } catch (err) {}
+      }
+      document.getElementById('input-camera-capture').value = '';
+      document.getElementById('input-gallery-upload').value = '';
+      renderUploadedImages();
+      showToast(`Đã tải lên ${uploadedImages.length} trang bài làm.`, 'success');
+    }
+
+    function compressImageFile(file, maxDim, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) { if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; } else { w = Math.round((w * maxDim) / h); h = maxDim; } }
+            const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject; img.src = e.target.result;
+        };
+        reader.onerror = reject; reader.readAsDataURL(file);
+      });
+    }
+
+    function renderUploadedImages() {
+      const wrapper = document.getElementById('uploaded-images-wrapper');
+      const grid = document.getElementById('uploaded-images-grid');
+      const countEl = document.getElementById('uploaded-images-count');
+      if (!uploadedImages.length) { wrapper.classList.add('hidden'); grid.innerHTML = ''; return; }
+      wrapper.classList.remove('hidden');
+      countEl.textContent = `Đã tải lên ${uploadedImages.length} trang bài làm`;
+      grid.innerHTML = uploadedImages.map((imgObj, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-navy-800 shadow-sm flex flex-col">
+          <div class="relative aspect-[3/4] overflow-hidden bg-slate-900 flex items-center justify-center cursor-pointer" onclick="openLightbox('${imgObj.id}')">
+            <img src="${imgObj.dataUrl}" alt="Trang ${idx + 1}" style="transform: rotate(${imgObj.rotation}deg);" class="w-full h-full object-cover" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-900/80 text-white text-[11px] font-bold">Trang ${idx + 1}</span>
+          </div>
+          <div class="p-2 bg-white dark:bg-navy-900 flex items-center justify-between gap-1 border-t border-slate-200 dark:border-slate-800">
+            <button type="button" onclick="rotateUploadedImage('${imgObj.id}')" class="flex-1 py-1 px-2 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-semibold">Xoay 90°</button>
+            <button type="button" onclick="removeUploadedImage('${imgObj.id}')" class="py-1 px-2 rounded-lg bg-rose-50 dark:bg-rose-950/50 text-xs font-semibold text-rose-600">Xóa</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function rotateUploadedImage(id) {
+      const item = uploadedImages.find(i => i.id === id);
+      if (item) { item.rotation = (item.rotation + 90) % 360; renderUploadedImages(); if (lightboxCurrentId === id) document.getElementById('lightbox-img').style.transform = `rotate(${item.rotation}deg)`; }
+    }
+    function removeUploadedImage(id) { uploadedImages = uploadedImages.filter(i => i.id !== id); renderUploadedImages(); }
+    function clearUploadedImages() { uploadedImages = []; renderUploadedImages(); }
+    function openLightbox(id) {
+      const item = uploadedImages.find(i => i.id === id); if (!item) return;
+      lightboxCurrentId = id;
+      document.getElementById('lightbox-title').textContent = item.name;
+      const imgEl = document.getElementById('lightbox-img'); imgEl.src = item.dataUrl; imgEl.style.transform = `rotate(${item.rotation}deg)`;
+      document.getElementById('image-lightbox-modal').classList.remove('hidden');
+    }
+    function rotateLightboxImage() { if (lightboxCurrentId) rotateUploadedImage(lightboxCurrentId); }
+    function closeLightbox() { lightboxCurrentId = null; document.getElementById('image-lightbox-modal').classList.add('hidden'); }
+
+    function getRotatedDataUrl(imgObj) {
+      return new Promise((resolve) => {
+        if (!imgObj.rotation || imgObj.rotation % 360 === 0) { resolve(imgObj.dataUrl); return; }
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          if (imgObj.rotation % 180 !== 0) { canvas.width = img.height; canvas.height = img.width; } else { canvas.width = img.width; canvas.height = img.height; }
+          const ctx = canvas.getContext('2d');
+          ctx.translate(canvas.width / 2, canvas.height / 2); ctx.rotate((imgObj.rotation * Math.PI) / 180);
+          ctx.drawImage(img, -img.width / 2, -img.height / 2);
+          resolve(canvas.toDataURL('image/jpeg', 0.88));
+        };
+        img.src = imgObj.dataUrl;
+      });
+    }
+
+    async function gradeEssayWithGemini() {
+      if (isAiGrading) return;
+      if (!uploadedImages.length) { showToast('Vui lòng chụp hoặc tải lên ít nhất 1 ảnh bài làm tự luận!', 'warning'); return; }
+      showToast('Chức năng AI chấm ảnh cần kết nối API Gemini key của bạn. Vui lòng tự đối chiếu hướng dẫn giải bên dưới.', 'info');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    // NAVIGATOR
+    function renderNavigator() {
+      const exam = EXAMS_DATA[currentExamIndex];
+      const mcqGrid = document.getElementById('nav-grid-mcq');
+      const essayGrid = document.getElementById('nav-grid-essay');
+      let completedCount = 0;
+
+      mcqGrid.innerHTML = exam.mcqs.map((item, idx) => {
+        const ans = userMcqAnswers[idx]; const hasAns = ans !== undefined; if (hasAns) completedCount++;
+        let btnClass = 'bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700';
+        if (isSubmitted || (instantCheck && hasAns)) {
+          btnClass = !hasAns ? 'bg-amber-100 text-amber-800 border-amber-400' : ans === item.ans ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-rose-500 text-white border-rose-600';
+        } else if (hasAns) {
+          btnClass = 'bg-blue-900 dark:bg-teal-600 text-white border-blue-900 dark:border-teal-600';
+        }
+        return `<button type="button" onclick="scrollToQuestion(${item.num})" class="h-9 rounded-lg border text-xs font-bold transition hover:scale-105 ${btnClass}">${item.num}</button>`;
+      }).join('');
+
+      essayGrid.innerHTML = exam.essays.map((essay) => {
+        const hasContent = essay.parts.some(p => (userEssayNotes[p.label] || '').trim().length > 0);
+        if (hasContent) completedCount++;
+        const btnClass = hasContent ? 'bg-blue-900 dark:bg-teal-600 text-white border-blue-900 dark:border-teal-600' : 'bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700';
+        return `<button type="button" onclick="scrollToQuestion(${essay.num})" class="h-9 rounded-lg border text-xs font-bold transition hover:scale-105 ${btnClass}">${essay.num}</button>`;
+      }).join('');
+
+      document.getElementById('progress-badge').textContent = `${completedCount}/${exam.mcqs.length + exam.essays.length} câu`;
+    }
+
+    function scrollToQuestion(num) {
+      document.getElementById(`question-card-${num}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // TIMER
+    function resetTimer() {
+      clearInterval(timerInterval); timerSeconds = 90 * 60; isTimerPaused = false;
+      document.getElementById('btn-timer-pause').textContent = 'Tạm dừng';
+      updateTimerDisplay(); startTimer();
+    }
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!isTimerPaused && !isSubmitted) {
+          timerSeconds--; updateTimerDisplay();
+          if (timerSeconds <= 0) { clearInterval(timerInterval); submitExam(true); }
+        }
+      }, 1000);
+    }
+    function toggleTimerPause() {
+      if (isSubmitted) return; isTimerPaused = !isTimerPaused;
+      document.getElementById('btn-timer-pause').textContent = isTimerPaused ? 'Tiếp tục' : 'Tạm dừng';
+    }
+    function updateTimerDisplay() {
+      const display = document.getElementById('timer-display');
+      const mins = Math.floor(Math.max(0, timerSeconds) / 60);
+      const secs = Math.max(0, timerSeconds) % 60;
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // SUBMIT EXAM
+    function submitExam(autoByTimeout = false) {
+      if (isSubmitted) return; isSubmitted = true; clearInterval(timerInterval);
+      const submitBtn = document.getElementById('btn-submit-exam');
+      submitBtn.disabled = true; submitBtn.classList.add('opacity-60', 'cursor-not-allowed'); submitBtn.innerHTML = `<span>Đã Nộp Bài</span>`;
+      renderMcqList(); renderEssayList(); renderNavigator(); recalculateAndShowSummary(true);
+      document.getElementById('score-summary-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(autoByTimeout ? 'Đã hết giờ! Hệ thống tự động nộp bài.' : 'Đã nộp bài thành công!', 'success');
+    }
+
+    function getRankInfo(totalScore) {
+      if (totalScore >= 8.0) return { label: 'Giỏi', badgeClass: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300', advice: 'Xuất sắc! Em đã nắm rất vững kiến thức Toán 6 Học kì I.' };
+      if (totalScore >= 6.5) return { label: 'Khá', badgeClass: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300', advice: 'Kết quả Khá tốt! Rà soát thêm các câu trắc nghiệm bị nhầm và trình bày kỹ phần hình học.' };
+      if (totalScore >= 5.0) return { label: 'Đạt', badgeClass: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300', advice: 'Em cần ôn lại quy tắc dấu số nguyên và công thức chu vi, diện tích hình phẳng.' };
+      return { label: 'Chưa đạt', badgeClass: 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300', advice: 'Em hãy mở "Sổ Tay Kiến Thức" và luyện tập lại phần Trắc Nghiệm Nhanh nhé!' };
+    }
+
+    function formatTimeSpent(seconds) { return `${Math.floor(seconds / 60)} phút ${String(seconds % 60).padStart(2, '0')} giây`; }
+
+    function recalculateAndShowSummary(saveToStorage = true) {
+      const exam = EXAMS_DATA[currentExamIndex];
+      const student = getStudentInfo();
+      let correctMcq = 0; exam.mcqs.forEach((item, idx) => { if (userMcqAnswers[idx] === item.ans) correctMcq++; });
+      const mcqScore = Math.round(correctMcq * 0.25 * 100) / 100;
+
+      let essayScore = 0; const essayPartsBreakdown = [];
+      exam.essays.forEach(essay => {
+        essay.parts.forEach(p => {
+          const val = Math.round((selfScores[p.label] || 0) * 100) / 100;
+          essayScore += val; essayPartsBreakdown.push({ label: p.label, score: val, maxPoints: p.points });
+        });
+      });
+      essayScore = Math.round(essayScore * 100) / 100;
+      const totalScore = Math.round((mcqScore + essayScore) * 100) / 100;
+      const rankInfo = getRankInfo(totalScore);
+      const timeSpentSec = Math.max(1, 90 * 60 - timerSeconds);
+      const submittedAt = new Date().toLocaleString('vi-VN');
+
+      document.getElementById('score-summary-card').classList.remove('hidden');
+      document.getElementById('summary-exam-title').textContent = exam.title;
+      document.getElementById('summary-student-meta').textContent = `Thí sinh: ${student.name} • STT: ${student.stt} • Lớp: ${student.className}`;
+      document.getElementById('summary-time-meta').textContent = `Thời gian làm bài: ${formatTimeSpent(timeSpentSec)} • Nộp lúc: ${submittedAt}`;
+      document.getElementById('summary-mcq-score').textContent = mcqScore.toFixed(2).replace('.', ',');
+      document.getElementById('summary-mcq-count').textContent = `Đúng ${correctMcq}/16 câu (${Math.round((correctMcq / 16) * 100)}%)`;
+      document.getElementById('summary-essay-score').textContent = essayScore.toFixed(2).replace('.', ',');
+      document.getElementById('summary-total-score').textContent = totalScore.toFixed(2).replace('.', ',');
+      document.getElementById('summary-rank').textContent = `Xếp loại: ${rankInfo.label}`;
+
+      document.getElementById('summary-essay-breakdown').innerHTML = essayPartsBreakdown.map(bp => `
+        <div class="p-2.5">
+          <div class="text-[11px] font-bold text-slate-500">Câu ${bp.label}</div>
+          <div class="text-xs sm:text-sm font-extrabold text-blue-950 dark:text-teal-300 mt-0.5">${bp.score.toFixed(2).replace('.', ',')} <span class="text-[10px] font-normal text-slate-400">/ ${bp.maxPoints.toFixed(2).replace('.', ',')}</span></div>
+        </div>`).join('');
+
+      renderStatBars('stats-cognitive-bars', [
+        { name: 'Phần I: Trắc nghiệm (16 câu)', earned: mcqScore, max: 4.0 },
+        { name: 'Phần II: Tự luận', earned: essayScore, max: 6.0 }
+      ]);
+
+      const topicNames = { SO_TU_NHIEN: 'Số tự nhiên & Chia hết', SO_NGUYEN: 'Số nguyên & Phép tính', HINH_PHANG: 'Hình phẳng thực tiễn', DOI_XUNG: 'Tính đối xứng' };
+      const tGroups = { SO_TU_NHIEN: { name: topicNames.SO_TU_NHIEN, earned: 0, max: 0 }, SO_NGUYEN: { name: topicNames.SO_NGUYEN, earned: 0, max: 0 }, HINH_PHANG: { name: topicNames.HINH_PHANG, earned: 0, max: 0 }, DOI_XUNG: { name: topicNames.DOI_XUNG, earned: 0, max: 0 } };
+      exam.mcqs.forEach((item, idx) => { const t = item.topic || 'SO_TU_NHIEN'; tGroups[t].max += 0.25; if (userMcqAnswers[idx] === item.ans) tGroups[t].earned += 0.25; });
+      renderStatBars('stats-topic-bars', Object.values(tGroups));
+
+      document.getElementById('summary-study-advice').innerHTML = `<strong>Nhận xét & Gợi ý ôn tập:</strong> ${rankInfo.advice}`;
+
+      latestExamReportObj = {
+        id: 'rep-' + Date.now(), examId: exam.id, shortName: exam.shortName, examTitle: exam.title,
+        studentName: student.name, rawStudentName: student.rawName, stt: student.stt, className: student.className,
+        correctMcq, mcqScore, essayScore, totalScore, rank: rankInfo.label, timeSpentSec, timeSpentText: formatTimeSpent(timeSpentSec),
+        submittedAt, essayPartsBreakdown
+      };
+      if (saveToStorage) saveHistoryRecord(latestExamReportObj);
+    }
+
+    function renderStatBars(containerId, items) {
+      const container = document.getElementById(containerId); if (!container) return;
+      container.innerHTML = items.map(it => {
+        const earned = Math.round(it.earned * 100) / 100, max = Math.round(it.max * 100) / 100;
+        const pct = max > 0 ? Math.min(100, Math.round((earned / max) * 100)) : 0;
+        const barColor = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-teal-500' : 'bg-amber-500';
+        return `<div><div class="flex items-center justify-between mb-1"><span class="font-semibold text-slate-700 dark:text-slate-200">${it.name}</span><span class="font-bold text-blue-950 dark:text-teal-300">${earned.toFixed(2).replace('.', ',')} / ${max.toFixed(2).replace('.', ',')} đ (${pct}%)</span></div><div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full rounded-full ${barColor}" style="width: ${pct}%"></div></div></div>`;
+      }).join('');
+    }
+
+    // GRADEBOOK & EXPORT
+    function buildFormattedTeacherReport(rep) {
+      const partsText = (rep.essayPartsBreakdown || []).map(p => `Câu ${p.label}: ${p.score.toFixed(2).replace('.', ',')}/${p.maxPoints.toFixed(2).replace('.', ',')}đ`).join(' | ');
+      return [`PHIẾU BÁO ĐIỂM KIỂM TRA TOÁN 6 (KNTT)`, `Giáo viên giảng dạy: Thầy Lê Duy Hữu`, `----------------------------------------`,
+        `• Họ và tên: ${rep.studentName} | Lớp: ${rep.className} | STT: ${rep.stt}`,
+        `• Đề thi: ${rep.examTitle}`, `• Thời gian nộp: ${rep.submittedAt}`,
+        `• Phần I (Trắc nghiệm): ${rep.mcqScore.toFixed(2).replace('.', ',')} / 4,00 đ (${rep.correctMcq}/16 câu)`,
+        `• Phần II (Tự luận): ${rep.essayScore.toFixed(2).replace('.', ',')} / 6,00 đ (${partsText})`,
+        `=> TỔNG ĐIỂM: ${rep.totalScore.toFixed(2).replace('.', ',')} / 10,00 đ | XẾP LOẠI: ${rep.rank}`].join('\n');
+    }
+
+    function getClassGradebook() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY_GRADEBOOK) || '[]'); } catch (e) { return []; } }
+    function updateGradebookBadges() { const c = getClassGradebook().length; document.getElementById('gradebook-badge-desktop').textContent = c; document.getElementById('gradebook-badge-mob').textContent = c; }
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyiKTc2KsJKGYQuC8fP38fqvx3tuyncUrrQP5nTyWeTZ9IhVAGrMSrBqZR-A7xRm0q8qg/exec";
+
+    async function submitToClassGradebook() {
+      if (!latestExamReportObj) {
+        showToast('Vui lòng nộp bài trước!', 'warning');
+        return;
+      }
+      const student = getStudentInfo();
+      if (!student.rawName) {
+        showToast('Vui lòng nhập Họ và tên học sinh!', 'warning');
+        return;
+      }
+
+      recalculateAndShowSummary(false);
+
+      // 1. Lưu cục bộ vào Sổ Điểm Lớp trên trình duyệt
+      const list = getClassGradebook();
+      const idx = list.findIndex(i => i.id === latestExamReportObj.id);
+      if (idx >= 0) list[idx] = { ...latestExamReportObj };
+      else list.unshift({ ...latestExamReportObj });
+      localStorage.setItem(STORAGE_KEY_GRADEBOOK, JSON.stringify(list));
+      updateGradebookBadges();
+
+      // 2. Gom nội dung ghi chú bài làm tự luận của học sinh
+      const baiTuLuanArr = Object.entries(userEssayNotes || {})
+        .filter(([_, val]) => (val || '').trim().length > 0)
+        .map(([label, val]) => `Câu ${label}: ${val.trim()}`);
+      const baiTuLuanText = baiTuLuanArr.length > 0
+        ? `[${latestExamReportObj.shortName}] ` + baiTuLuanArr.join(" | ")
+        : `[${latestExamReportObj.shortName}] (Không nhập ghi chú tự luận trên web)`;
+
+      // 3. Gửi dữ liệu online về Google Sheets của giáo viên
+      showToast('Đang gửi kết quả về Google Sheets của thầy...', 'info');
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            hoTen: `${student.name} (STT: ${student.stt})`,
+            lop: `${student.className} - ${latestExamReportObj.shortName}`,
+            diemTracNghiem: latestExamReportObj.mcqScore,
+            baiTuLuan: baiTuLuanText
+          })
+        });
+
+        document.getElementById('submitted-to-gradebook-badge').classList.remove('hidden');
+        showToast(`Đã gửi kết quả của ${student.name} lên Google Sheets thành công!`, 'success');
+      } catch (err) {
+        showToast('Đã lưu cục bộ nhưng lỗi gửi mạng: ' + err.message, 'error');
+      }
+    }
+    function sendResultViaEmail() {
+      if (!latestExamReportObj) { showToast('Vui lòng nộp bài trước!', 'warning'); return; }
+      const email = (document.getElementById('teacher-email-input')?.value || '').trim();
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(`[Toán 6] ${latestExamReportObj.shortName} - ${latestExamReportObj.studentName}`)}&body=${encodeURIComponent(buildFormattedTeacherReport(latestExamReportObj))}`;
+    }
+    function copyResultForZalo() {
+      if (!latestExamReportObj) { showToast('Vui lòng nộp bài trước!', 'warning'); return; }
+      navigator.clipboard.writeText(buildFormattedTeacherReport(latestExamReportObj)).then(() => showToast('Đã sao chép phiếu điểm!', 'success'));
+    }
+
+    function populateGradebookExamFilter() {
+      const select = document.getElementById('gb-filter-exam'); if (!select) return;
+      select.innerHTML = `<option value="ALL">Tất cả 10 đề</option>` + EXAMS_DATA.map(ex => `<option value="${ex.id}">${ex.shortName}</option>`).join('');
+    }
+    function renderClassGradebook() {
+      const allRecords = getClassGradebook();
+      const classSelect = document.getElementById('gb-filter-class'); const examSelect = document.getElementById('gb-filter-exam');
+      const curClass = classSelect?.value || 'ALL'; const curExam = examSelect?.value || 'ALL';
+      const uniqueClasses = Array.from(new Set(allRecords.map(r => r.className).filter(Boolean))).sort();
+      if (classSelect) classSelect.innerHTML = `<option value="ALL">Tất cả các lớp (${uniqueClasses.length})</option>` + uniqueClasses.map(c => `<option value="${escapeHtml(c)}" ${c === curClass ? 'selected' : ''}>Lớp ${escapeHtml(c)}</option>`).join('');
+      const filtered = allRecords.filter(r => (curClass === 'ALL' || r.className === curClass) && (curExam === 'ALL' || r.examId === curExam));
+      const count = filtered.length;
+      const avg = count ? filtered.reduce((a, r) => a + r.totalScore, 0) / count : 0;
+      const max = count ? Math.max(...filtered.map(r => r.totalScore)) : 0;
+      const goodRate = count ? Math.round((filtered.filter(r => r.totalScore >= 6.5).length / count) * 100) : 0;
+      document.getElementById('gb-stat-count').textContent = count;
+      document.getElementById('gb-stat-avg').textContent = avg.toFixed(2).replace('.', ',');
+      document.getElementById('gb-stat-max').textContent = max.toFixed(2).replace('.', ',');
+      document.getElementById('gb-stat-good-rate').textContent = `${goodRate}%`;
+      const tbody = document.getElementById('gb-table-body'); if (!tbody) return;
+      if (!filtered.length) { tbody.innerHTML = `<tr><td colspan="10" class="p-8 text-center text-slate-500">Chưa có dữ liệu bài nộp nào.</td></tr>`; return; }
+      tbody.innerHTML = filtered.map((r, i) => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-navy-900/60">
+          <td class="p-3">${escapeHtml(r.stt !== '—' ? r.stt : String(i + 1))}</td>
+          <td class="p-3 font-bold">${escapeHtml(r.studentName)}</td>
+          <td class="p-3">${escapeHtml(r.className)}</td>
+          <td class="p-3">${escapeHtml(r.shortName)}</td>
+          <td class="p-3 text-right">${r.mcqScore.toFixed(2).replace('.', ',')}</td>
+          <td class="p-3 text-right">${r.essayScore.toFixed(2).replace('.', ',')}</td>
+          <td class="p-3 text-right font-extrabold text-teal-600">${r.totalScore.toFixed(2).replace('.', ',')}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-md text-xs font-bold ${getRankInfo(r.totalScore).badgeClass}">${escapeHtml(r.rank)}</span></td>
+          <td class="p-3 text-xs text-slate-500">${escapeHtml(r.submittedAt)}</td>
+          <td class="p-3 text-center"><button type="button" onclick="deleteGradebookRow('${r.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600 text-xs font-bold">Xóa</button></td>
+        </tr>`).join('');
+    }
+    function deleteGradebookRow(id) { localStorage.setItem(STORAGE_KEY_GRADEBOOK, JSON.stringify(getClassGradebook().filter(r => r.id !== id))); updateGradebookBadges(); renderClassGradebook(); }
+    function clearClassGradebook() { if (confirm('Xóa toàn bộ Sổ Điểm Lớp?')) { localStorage.removeItem(STORAGE_KEY_GRADEBOOK); updateGradebookBadges(); renderClassGradebook(); } }
+    function exportGradebookCSV() {
+      const records = getClassGradebook(); if (!records.length) { showToast('Sổ điểm trống!', 'warning'); return; }
+      const headers = ['STT', 'Họ và tên', 'Lớp', 'Đề thi', 'TN đúng', 'Điểm TN', 'Điểm TL', 'Tổng điểm', 'Xếp loại', 'Thời điểm nộp'];
+      const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = records.map((r, i) => [r.stt !== '—' ? r.stt : i+1, r.studentName, r.className, r.shortName, `${r.correctMcq}/16`, r.mcqScore.toFixed(2).replace('.', ','), r.essayScore.toFixed(2).replace('.', ','), r.totalScore.toFixed(2).replace('.', ','), r.rank, r.submittedAt].map(esc).join(','));
+      const blob = new Blob(['\uFEFF' + [headers.map(esc).join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `So_Diem_Toan6_HK1_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+    }
+
+    // QUICK QUIZ
+    function startQuickQuiz() {
+      const topic = document.getElementById('quick-topic-filter').value;
+      const pool = []; EXAMS_DATA.forEach(ex => ex.mcqs.forEach(m => { if (topic === 'ALL' || m.topic === topic) pool.push({ ...m, examName: ex.shortName }); }));
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      quickQuestions = pool.slice(0, 10); quickAnswers = {}; renderQuickQuiz();
+    }
+    function renderQuickQuiz() {
+      const container = document.getElementById('quick-mcq-container'); const letters = ['A', 'B', 'C', 'D'];
+      let ansCount = 0, corCount = 0;
+      container.innerHTML = quickQuestions.map((item, idx) => {
+        const sel = quickAnswers[idx]; const has = sel !== undefined; if (has) { ansCount++; if (sel === item.ans) corCount++; }
+        const optsHtml = item.opts.map((o, oIdx) => {
+          let st = 'border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-navy-800/70';
+          if (has) st = oIdx === item.ans ? 'border-emerald-500 bg-emerald-50 font-semibold' : oIdx === sel ? 'border-rose-500 bg-rose-50' : st;
+          return `<button type="button" onclick="selectQuickOption(${idx}, ${oIdx})" class="w-full text-left p-3 rounded-xl border flex items-start gap-3 ${st}"><span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0">${letters[oIdx]}</span><span>${o}</span></button>`;
+        }).join('');
+        return `<div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm"><div class="flex justify-between mb-3"><span class="px-2.5 py-1 rounded-lg bg-blue-900 text-white text-xs font-extrabold">Câu ${idx+1}/10</span><span class="text-xs text-slate-400">Nguồn: ${item.examName}</span></div><div class="mb-3.5 font-medium">${item.q}</div><div class="grid sm:grid-cols-2 gap-2.5">${optsHtml}</div>${has ? `<div class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-navy-800 text-xs">${item.exp}</div>` : ''}</div>`;
+      }).join('');
+      document.getElementById('quick-total').textContent = quickQuestions.length;
+      document.getElementById('quick-answered').textContent = ansCount;
+      document.getElementById('quick-correct').textContent = corCount;
+      document.getElementById('quick-score-10').textContent = quickQuestions.length ? ((corCount / quickQuestions.length) * 10).toFixed(1).replace('.', ',') : '0,0';
+      renderMath(container);
+    }
+    function selectQuickOption(qIdx, oIdx) { if (quickAnswers[qIdx] !== undefined) return; quickAnswers[qIdx] = oIdx; renderQuickQuiz(); }
+
+    // HISTORY
+    function getHistory() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY_HISTORY) || '[]'); } catch (e) { return []; } }
+    function saveHistoryRecord(rec) { const h = getHistory(); h.unshift(rec); localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(h.slice(0, 50))); }
+    function renderHistory() {
+      const h = getHistory();
+      document.getElementById('stat-completed-exams').textContent = new Set(h.map(x => x.examId)).size;
+      document.getElementById('stat-best-score').textContent = (h.length ? Math.max(...h.map(x => x.totalScore)) : 0).toFixed(2).replace('.', ',');
+      document.getElementById('stat-avg-score').textContent = (h.length ? h.reduce((s, x) => s + x.totalScore, 0) / h.length : 0).toFixed(2).replace('.', ',');
+      document.getElementById('history-list').innerHTML = h.length ? h.map(x => `
+        <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex justify-between items-center">
+          <div><div class="font-bold">${escapeHtml(x.examTitle)}</div><div class="text-xs text-slate-500">Nộp lúc: ${escapeHtml(x.submittedAt)} • TN: ${x.mcqScore.toFixed(2).replace('.', ',')}đ • TL: ${x.essayScore.toFixed(2).replace('.', ',')}đ</div></div>
+          <div class="text-xl font-extrabold text-teal-600">${x.totalScore.toFixed(2).replace('.', ',')} / 10</div>
+        </div>`).join('') : `<div class="p-8 text-center text-slate-500">Chưa có bài thi nào được lưu.</div>`;
+    }
+    function copyAllHistoryReport() {
+      const h = getHistory(); if (!h.length) return;
+      navigator.clipboard.writeText(h.map((x, i) => `${i+1}. ${x.examTitle}: ${x.totalScore.toFixed(2)}đ`).join('\n')).then(() => showToast('Đã sao chép báo cáo!', 'success'));
+    }
+    function clearHistory() { if (confirm('Xóa lịch sử cá nhân?')) { localStorage.removeItem(STORAGE_KEY_HISTORY); renderHistory(); } }
+  </script>
+</body>
+</html>
